@@ -129,7 +129,7 @@ pocket.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBAD
 const hinge=new THREE.Group();hinge.position.set(0,EH/2,.02);env.add(hinge);
 const flapG=new THREE.PlaneGeometry(EW,FH);flapG.translate(0,-FH/2,0);
 const flapF=new THREE.Mesh(flapG,mk({map:tex('a/env_flap.webp'),normalMap:tex('a/env_flap_n.webp',false),roughnessMap:tex('a/env_flap_orm.webp',false),metalnessMap:tex('a/env_flap_orm.webp',false),roughness:1,metalness:1,transparent:true,alphaTest:.4,side:THREE.FrontSide}));
-const inT=tex('a/env_flap_in.webp',true,false);
+const inT=tex('a/env_flap_in.webp',true,true);
 const flapB=new THREE.Mesh(flapG,mk({map:inT,normalMap:linerN,roughnessMap:linerO,metalnessMap:linerO,metalness:1,roughness:1,transparent:true,alphaTest:.4,side:THREE.BackSide}));
 flapF.castShadow=true;flapF.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:flapF.material.map,alphaTest:.4});
 hinge.add(flapF,flapB);
