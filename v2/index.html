@@ -53,19 +53,20 @@ background:radial-gradient(circle,#e7d2a6 0 6px,#2a1418 7px 10px,#151014 11px,#2
 #music.on{animation:spin 3s linear infinite}
 #music:not(.on)::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--gold);z-index:1}
 #stage.done #music{opacity:1;pointer-events:auto}
+#music{display:none!important}
 @keyframes spin{to{transform:rotate(360deg)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 <section id="stage" aria-label="الدعوة">
   <canvas id="gl"></canvas>
-  <div class="fallback"><img src="../assets/card.webp" width="820" height="1400" alt=""></div>
+  <div class="fallback"><img src="a/card.webp" width="820" height="1400" alt=""></div>
   <div class="ov top"><h1>دعوة زفاف</h1><p>بكل الحب، نتشرّف بدعوتكم</p></div>
   <div class="ov bot" id="hint1"><span>المس الختم لفتح الدعوة</span></div>
   <div class="ov bot" id="hint2">حرّك جوالك ليلمع الذهب، ومرّر لتفاصيل الحفل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></div>
   <button id="music" aria-label="تشغيل الموسيقى أو إيقافها" aria-pressed="false"></button>
   <p class="sr">تتشرف السيدة ميرفت بنت عبدالرحمن البيجاوي بدعوتكم لحضور حفل زفاف ابنها الدكتور زياد بن أسامة محمد النعمان على الآنسة سيدرا، وذلك مساء يوم الثلاثاء ١٢ يناير ٢٠٢٧م الموافق ٤ شعبان ١٤٤٨هـ في قاعة القصر بالمدينة المنورة. الدعوة شخصية.</p>
 </section>
-<audio id="aud" loop preload="auto" src="a/music.mp3"></audio>
+<audio id="aud" loop preload="none"></audio>
 <script type="importmap">{"imports":{"three":"../lib/three.module.js","three/addons/":"../lib/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -78,7 +79,7 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
 const stage=document.getElementById('stage'),canvas=document.getElementById('gl'),aud=document.getElementById('aud'),mb=document.getElementById('music');
 const setOn=on=>{mb.classList.toggle('on',on);mb.setAttribute('aria-pressed',on)};
-const play=()=>{aud.volume=.6;const p=aud.play();p&&p.then(()=>setOn(true)).catch(()=>setOn(false))};
+const play=()=>{if(!aud.getAttribute('src'))return;aud.volume=.6;const p=aud.play();p&&p.then(()=>setOn(true)).catch(()=>setOn(false))};
 mb.addEventListener('click',e=>{e.stopPropagation();if(aud.paused)play();else{aud.pause();setOn(false)}});
 
 let renderer;
@@ -117,7 +118,7 @@ back.receiveShadow=true;env.add(back);
 // card (the letter)
 const CW=EW*.86,CH=CW*1400/820;
 const clip=new THREE.Plane(new THREE.Vector3(0,1,0),EH/2*.99-.1);
-const cardM=new THREE.MeshStandardMaterial({map:tex('card.webp'),normalMap:tex('card_n.webp',false),normalScale:new THREE.Vector2(1.1,1.1),roughnessMap:tex('card_orm.webp',false),metalnessMap:tex('card_orm.webp',false),roughness:.9,metalness:.92,transparent:true,alphaTest:.5,clippingPlanes:[clip],envMapIntensity:1.2});
+const cardM=new THREE.MeshStandardMaterial({map:tex('a/card.webp'),normalMap:tex('a/card_n.webp',false),normalScale:new THREE.Vector2(1.1,1.1),roughnessMap:tex('a/card_orm.webp',false),metalnessMap:tex('a/card_orm.webp',false),roughness:.9,metalness:.92,transparent:true,alphaTest:.5,clippingPlanes:[clip],envMapIntensity:1.2});
 const card=new THREE.Mesh(new THREE.PlaneGeometry(CW,CH),cardM);card.castShadow=true;card.receiveShadow=true;
 card.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:cardM.map,alphaTest:.5});
 const cardStartY=EH/2-.04-CH/2;card.position.set(0,cardStartY,.006);env.add(card);
