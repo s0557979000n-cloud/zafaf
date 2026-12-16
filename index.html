@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="دعوة زفاف زياد وسيدرا">
+<meta property="og:description" content="الثلاثاء ١٢ يناير ٢٠٢٧ – قاعة القصر، المدينة المنورة">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="theme-color" content="#b99a7f">
+<title>زفاف زياد وسيدرا</title>
+<meta name="claude:search" content="دعوة زفاف إلكترونية فاخرة: ظرف بختم شمع ينفتح، ثم كرت دانتيل بارز بطباعة ذهبية، وستارة قطيفة بخيوط لؤلؤ، وتفاصيل الموعد مع عدّ تنازلي، وموقع القاعة، ونموذج تأكيد الحضور أو الاعتذار عبر واتساب. A luxury wedding e-invitation with envelope opening and RSVP.">
+
+<style>
+@font-face{font-family:Amiri;font-weight:400;font-display:swap;src:url(fonts/Amiri-Regular.woff2) format('woff2')}@font-face{font-family:Amiri;font-weight:700;font-display:swap;src:url(fonts/Amiri-Bold.woff2) format('woff2')}@font-face{font-family:'Aref Ruqaa';font-weight:400;font-display:swap;src:url(fonts/ArefRuqaa-Regular.woff2) format('woff2')}@font-face{font-family:'Aref Ruqaa';font-weight:700;font-display:swap;src:url(fonts/ArefRuqaa-Bold.woff2) format('woff2')}
+:root{color-scheme:light;--ink:#40202c;--soft:#7d5d62;--gold:#b8955c;--wine:#4a1222;--taupe:#c4a488;
+--foil:linear-gradient(100deg,#8a6430 0%,#e8cf98 24%,#b98f4f 42%,#f7e8c2 56%,#a77d3f 76%,#dcc08a 100%)}
+*{box-sizing:border-box;min-width:0}
+html{background:#b99a7f}
+body{margin:0;color:var(--ink);font:18px/1.9 Amiri,"Times New Roman",serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(assets/bg.webp) center/cover}
+body.locked{overflow:hidden;height:100svh}
+img{display:block;max-width:100%;height:auto}
+.foiltxt{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+button,input,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#b99a7f url(assets/bg.webp) center/cover;touch-action:pan-y}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage .fallback{position:absolute;inset:0;display:none;place-items:center;padding:24px}
+#stage.nogl .fallback{display:grid}
+#stage.nogl .fallback img{max-height:86svh;width:auto;filter:drop-shadow(0 20px 30px rgba(60,30,20,.4))}
+.ov{position:absolute;left:0;right:0;text-align:center;pointer-events:none;transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.ov.top{top:max(5svh,env(safe-area-inset-top,0px) + 18px)}
+.ov.top h1{margin:0;font:400 clamp(40px,11vw,58px)/1.1 "Aref Ruqaa",serif;color:var(--wine);text-shadow:0 1px 0 rgba(255,240,225,.5)}
+.ov.top p{margin:4px 0 0;color:var(--soft);font-size:17px}
+.ov.bot{bottom:max(6svh,env(safe-area-inset-bottom,0px) + 20px);color:var(--wine);font-size:17px}
+.ov.bot span{display:inline-block;padding:8px 18px;border-radius:999px;background:rgba(255,246,236,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 0 rgba(255,255,255,.4) inset;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+#hint2{opacity:0;transform:translateY(16px)}
+#hint2 svg{display:block;margin:6px auto 0;width:22px;height:22px;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+#stage.open .top,#stage.open #hint1{opacity:0;transform:translateY(-14px)}
+#stage.done #hint2{opacity:1;transform:none}
+#music{position:absolute;z-index:3;left:16px;bottom:max(16px,env(safe-area-inset-bottom,0px) + 10px);width:54px;height:54px;border-radius:50%;border:0;padding:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s;
+background:radial-gradient(circle,#e7d2a6 0 6px,#2a1418 7px 10px,#151014 11px,#2a2024 12px,#151014 14px,#2a2024 15px,#151014 19px,#2a2024 20px,#151014 27px);box-shadow:0 8px 18px rgba(40,20,10,.45)}
+#music::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 20%,rgba(255,255,255,.2) 25%,transparent 30% 70%,rgba(255,255,255,.14) 75%,transparent 80%)}
+#music.on{animation:spin 3s linear infinite}
+#music:not(.on)::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--gold);z-index:1}
+#stage.done #music{opacity:1;pointer-events:auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<section id="stage" aria-label="الدعوة">
+  <canvas id="gl"></canvas>
+  <div class="fallback"><img src="assets/card.webp" width="820" height="1400" alt=""></div>
+  <div class="ov top"><h1>دعوة زفاف</h1><p>بكل الحب، نتشرّف بدعوتكم</p></div>
+  <div class="ov bot" id="hint1"><span>المس الختم لفتح الدعوة</span></div>
+  <div class="ov bot" id="hint2">حرّك جوالك ليلمع الذهب، ومرّر لتفاصيل الحفل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></div>
+  <button id="music" aria-label="تشغيل الموسيقى أو إيقافها" aria-pressed="false"></button>
+  <p class="sr">تتشرف السيدة ميرفت بنت عبدالرحمن البيجاوي بدعوتكم لحضور حفل زفاف ابنها الدكتور زياد بن أسامة محمد النعمان على الآنسة سيدرا، وذلك مساء يوم الثلاثاء ١٢ يناير ٢٠٢٧م الموافق ٤ شعبان ١٤٤٨هـ في قاعة القصر بالمدينة المنورة. الدعوة شخصية.</p>
+</section>
+<audio id="aud" loop preload="auto" src="assets/music.mp3"></audio>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+
+const stage=document.getElementById('stage'),canvas=document.getElementById('gl'),aud=document.getElementById('aud'),mb=document.getElementById('music');
+const setOn=on=>{mb.classList.toggle('on',on);mb.setAttribute('aria-pressed',on)};
+const play=()=>{aud.volume=.6;const p=aud.play();p&&p.then(()=>setOn(true)).catch(()=>setOn(false))};
+mb.addEventListener('click',e=>{e.stopPropagation();if(aud.paused)play();else{aud.pause();setOn(false)}});
+
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})}catch(e){stage.classList.add('nogl');stage.classList.add('done');stage.addEventListener('click',play,{once:true});throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.74;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.localClippingEnabled=true;
+
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+scene.environmentIntensity=.3;
+const cam=new THREE.PerspectiveCamera(32,1,.1,50);
+
+const TL=new THREE.TextureLoader();
+const tex=(f,srgb=true,flip=true)=>{const t=TL.load('assets/'+f);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.flipY=flip;t.anisotropy=8;return t};
+
+// background silk
+const bgM=new THREE.MeshStandardMaterial({map:tex('bg.webp'),roughness:.75,metalness:0,envMapIntensity:.3});
+const bg=new THREE.Mesh(new THREE.PlaneGeometry(9,19),bgM);bg.position.z=-.5;bg.receiveShadow=true;scene.add(bg);
+
+// lights
+scene.add(new THREE.HemisphereLight(0xfff1e0,0x6b4a3a,.9));
+const key=new THREE.DirectionalLight(0xfff0dc,1.05);key.position.set(-2.2,3.2,4.5);key.castShadow=true;
+key.shadow.mapSize.set(2048,2048);key.shadow.radius=6;key.shadow.bias=-.0004;Object.assign(key.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:.5,far:14});scene.add(key);
+const glint=new THREE.PointLight(0xffe2b0,2.2,5,1.6);glint.position.set(1,1,1.6);scene.add(glint);
+
+// envelope
+const EW=1.6,EH=EW*536/760,FH=EH*.6;
+const env=new THREE.Group();scene.add(env);
+const paperN=tex('paper_n.webp',false),linerN=tex('liner_n.webp',false),linerO=tex('liner_orm.webp',false);
+const mk=(o)=>new THREE.MeshStandardMaterial(Object.assign({roughness:.88,metalness:0,normalScale:new THREE.Vector2(.6,.6)},o));
+const back=new THREE.Mesh(new THREE.PlaneGeometry(EW*.985,EH*.985),mk({map:tex('env_back.webp'),normalMap:linerN,roughnessMap:linerO,metalnessMap:linerO,metalness:1,roughness:1}));
+back.receiveShadow=true;env.add(back);
+
+// card (the letter)
+const CW=EW*.86,CH=CW*1400/820;
+const clip=new THREE.Plane(new THREE.Vector3(0,1,0),EH/2*.99-.1);
+const cardM=new THREE.MeshStandardMaterial({map:tex('card.webp'),normalMap:tex('card_n.webp',false),normalScale:new THREE.Vector2(1.1,1.1),roughnessMap:tex('card_orm.webp',false),metalnessMap:tex('card_orm.webp',false),roughness:.9,metalness:.92,transparent:true,alphaTest:.5,clippingPlanes:[clip],envMapIntensity:1.2});
+const card=new THREE.Mesh(new THREE.PlaneGeometry(CW,CH),cardM);card.castShadow=true;card.receiveShadow=true;
+card.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:cardM.map,alphaTest:.5});
+const cardStartY=EH/2-.04-CH/2;card.position.set(0,cardStartY,.006);env.add(card);
+
+const pocket=new THREE.Mesh(new THREE.PlaneGeometry(EW,EH),mk({map:tex('env_pocket.webp'),normalMap:paperN,transparent:true,alphaTest:.4}));
+pocket.position.z=.014;pocket.castShadow=true;pocket.receiveShadow=true;env.add(pocket);
+pocket.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:pocket.material.map,alphaTest:.4});
+
+const hinge=new THREE.Group();hinge.position.set(0,EH/2,.02);env.add(hinge);
+const flapG=new THREE.PlaneGeometry(EW,FH);flapG.translate(0,-FH/2,0);
+const flapF=new THREE.Mesh(flapG,mk({map:tex('env_flap.webp'),normalMap:paperN,transparent:true,alphaTest:.4,side:THREE.FrontSide}));
+const inT=tex('env_flap_in.webp',true,false);
+const flapB=new THREE.Mesh(flapG,mk({map:inT,normalMap:linerN,roughnessMap:linerO,metalnessMap:linerO,metalness:1,roughness:1,transparent:true,alphaTest:.4,side:THREE.BackSide}));
+flapF.castShadow=true;flapF.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:flapF.material.map,alphaTest:.4});
+hinge.add(flapF,flapB);
+
+// wax seal (two halves)
+const SS=.46,sealN=tex('seal_n.webp',false);
+const half=f=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(SS,SS),new THREE.MeshStandardMaterial({map:tex(f),normalMap:sealN,normalScale:new THREE.Vector2(1.2,1.2),roughness:.42,metalness:0,transparent:true,alphaTest:.45,envMapIntensity:.6}));
+  m.castShadow=true;m.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:m.material.map,alphaTest:.45});m.position.set(0,EH/2-FH+.02,.035);env.add(m);return m};
+const sealL=half('seal_l.webp'),sealR=half('seal_r.webp');
+
+// gold dust
+const dot=document.createElement('canvas');dot.width=dot.height=64;{const g=dot.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,240,200,1)');r.addColorStop(.25,'rgba(255,215,140,.6)');r.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}
+const N=160,pos=new Float32Array(N*3),seed=new Float32Array(N);
+for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*4;pos[i*3+1]=(Math.random()-.5)*6;pos[i*3+2]=Math.random()*2.2-.3;seed[i]=Math.random()*100}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const dust=new THREE.Points(pg,new THREE.PointsMaterial({map:new THREE.CanvasTexture(dot),size:.05,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.75}));scene.add(dust);
+
+// post
+const comp=new EffectComposer(renderer);comp.addPass(new RenderPass(scene,cam));
+const bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.18,.5,.97);comp.addPass(bloom);
+const grade=new ShaderPass({uniforms:{tDiffuse:{value:null},t:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform sampler2D tDiffuse;uniform float t;varying vec2 v;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}void main(){vec4 c=texture2D(tDiffuse,v);float d=distance(v,vec2(.5,.48));c.rgb*=mix(1.,.72,smoothstep(.35,.85,d));c.rgb+=(h(v*vec2(913.,577.)+t)-.5)*.025;gl_FragColor=c;}'});
+comp.addPass(grade);comp.addPass(new OutputPass());
+
+// layout
+let W=1,H=1;
+const fitDist=(w,h)=>{const t=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));return Math.max(h/2/t,w/2/(t*cam.aspect))};
+let camZ0=5,camZ1=5;
+function resize(){W=stage.clientWidth;H=stage.clientHeight;renderer.setSize(W,H,false);comp.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();
+ camZ0=fitDist(EW*1.18,EH*2.6);camZ1=fitDist(CW*1.1,CH*1.16)+.8}
+addEventListener('resize',resize);resize();
+
+// interaction: tilt from pointer / device
+const tilt={x:0,y:0,tx:0,ty:0};
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();tilt.tx=((e.clientY-r.top)/r.height-.5)*.5;tilt.ty=((e.clientX-r.left)/r.width-.5)*.6});
+stage.addEventListener('pointerleave',()=>{tilt.tx=tilt.ty=0});
+const onOri=e=>{if(e.beta==null)return;tilt.tx=THREE.MathUtils.clamp((e.beta-45)/60,-.45,.45);tilt.ty=THREE.MathUtils.clamp(e.gamma/50,-.5,.5)};
+
+// timeline
+let tOpen=-1;const clock=new THREE.Clock();
+const ease=(x,a=0,b=1)=>{x=THREE.MathUtils.clamp((x-a)/(b-a),0,1);return x};
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, eo=x=>1-Math.pow(1-x,3), back_=x=>{const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function open(){if(tOpen>=0)return;tOpen=clock.getElapsedTime();stage.classList.add('open');play();
+ try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().then(s=>{if(s==='granted')addEventListener('deviceorientation',onOri)}).catch(()=>{});else addEventListener('deviceorientation',onOri)}catch(e){}}
+stage.addEventListener('click',open);
+
+const camPos=new THREE.Vector3();let shake=0,det=false;const p0=new THREE.Vector3(),p1=new THREE.Vector3(0,0,.9),q0=new THREE.Quaternion(),qT=new THREE.Quaternion(),eu=new THREE.Euler();
+function frame(){
+ const T=clock.getElapsedTime(),k=tOpen<0?-1:T-tOpen;
+ tilt.x+=(tilt.tx-tilt.x)*.06;tilt.y+=(tilt.ty-tilt.y)*.06;
+ // idle float of envelope
+ const idle=Math.sin(T*1.1)*.02;
+ if(k<0){env.position.set(0,.05+idle,0);env.rotation.set(-.12+tilt.x*.3,tilt.y*.4,Math.sin(T*.7)*.01);camPos.set(0,0,camZ0)}
+ else{
+  // seal crack (anticipation then split)
+  const s0=ease(k,0,.12),s1=eo(ease(k,.12,1.1));
+  const pre=1+Math.sin(s0*Math.PI)*.08;
+  sealL.scale.setScalar(pre);sealR.scale.setScalar(pre);
+  sealL.position.x=-s1*.55;sealR.position.x=s1*.6;sealL.position.y=sealR.position.y=EH/2-FH+.02-s1*s1*1.6;
+  sealL.position.z=sealR.position.z=.035+s1*.5;sealL.rotation.z=s1*1.3;sealR.rotation.z=-s1*1.1;
+  sealL.material.opacity=sealR.material.opacity=1-ease(k,.6,1.1);sealL.material.alphaTest=sealR.material.alphaTest=0;
+  if(k>.12&&k<.3)shake=.012*(1-ease(k,.12,.3));else shake=0;
+  // flap
+  const f=ease(k,.35,1.55);hinge.rotation.x=-Math.PI*(f<1?back_(f)*1:1);
+  hinge.position.z=.02-ease(k,1.2,1.6)*.03;
+  // card rises out
+  const r=eo(ease(k,1.25,2.6));card.position.y=cardStartY+r*CH*.78;
+  // card flies to camera, envelope sinks away
+  const fly=eio(ease(k,2.5,4.0));
+  if(k>2.5&&!det){det=true;cardM.clippingPlanes=[];scene.attach(card);p0.copy(card.position);q0.copy(card.quaternion)}
+  if(det){card.position.lerpVectors(p0,p1,fly);
+   qT.setFromEuler(eu.set(tilt.x*.9+Math.sin(T*.5)*.03,tilt.y*.9+Math.sin(T*.6)*.05,0));card.quaternion.slerpQuaternions(q0,qT,fly)}
+  env.position.y=.05-fly*4.2;env.rotation.x=-.12-fly*.25;
+  env.rotation.y=tilt.y*.4*(1-fly);
+  camPos.set(0,0,THREE.MathUtils.lerp(camZ0,camZ1,fly));
+  if(k>4&&!stage.classList.contains('done'))stage.classList.add('done');
+ }
+ cam.position.set(camPos.x+(Math.random()-.5)*shake,camPos.y+(Math.random()-.5)*shake,camPos.z);cam.lookAt(0,0,0);
+ // moving glint light: orbit + tilt
+ glint.position.set(Math.sin(T*.5)*1.3-tilt.y*3,Math.cos(T*.37)*1.1+tilt.x*3,1.5);
+ key.position.x=-2.2-tilt.y*2;
+ const p=pg.attributes.position.array;for(let i=0;i<N;i++){p[i*3+1]+=.0016;p[i*3]+=Math.sin(T*.5+seed[i])*.0008;if(p[i*3+1]>3)p[i*3+1]=-3}pg.attributes.position.needsUpdate=true;
+ grade.uniforms.t.value=T%10;
+ comp.render();
+}
+let visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(stage);
+renderer.setAnimationLoop(()=>{if(visible)frame()});
+</script>
+
+<style>
+main{position:relative}
+.shim{position:relative}
+.shim::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,250,230,.8) 50%,transparent 58%) calc(var(--p,0) * 1%) 0/300% 100% no-repeat;
+-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;mix-blend-mode:soft-light;opacity:.9}
+.s-card{padding:40px 14px 56px;display:grid;place-items:center}
+.card{width:min(100%,430px);filter:drop-shadow(0 2px 2px rgba(70,40,25,.25)) drop-shadow(0 26px 30px rgba(70,40,25,.32));opacity:0;transform:translateY(60px) rotateX(14deg) scale(.94);transform-origin:50% 100%;transition:opacity 1s ease .2s,transform 1.6s cubic-bezier(.2,.9,.25,1.04) .1s}
+body.ready .card{opacity:1;transform:none}
+.card.shim{--m:url(assets/card_foil.webp)}
+.listen{display:flex;align-items:center;gap:12px;margin-top:26px;color:var(--wine);font-size:16px;background:none;border:0;cursor:pointer;padding:6px 10px}
+.disc{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle,#e7d2a6 0 6px,#2a1418 7px 10px,#151014 11px,#2a2024 12px,#151014 14px,#2a2024 15px,#151014 19px,#2a2024 20px,#151014 27px);box-shadow:0 6px 14px rgba(40,20,10,.45),inset 0 0 0 1px rgba(255,255,255,.08);position:relative}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 20%,rgba(255,255,255,.18) 25%,transparent 30% 70%,rgba(255,255,255,.12) 75%,transparent 80%)}
+.listen.on .disc{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<main>
+
+
+<style>
+.hero{position:relative;overflow:hidden;max-width:620px;margin:0 auto;box-shadow:0 30px 60px rgba(50,20,15,.35)}
+.hero img{width:100%;transform:scale(calc(1.08 - var(--h,0) * .08));transform-origin:50% 0}
+.hero.shim{--m:url(assets/hero_foil.webp)}
+</style>
+<section class="hero shim" id="hero"><img src="assets/hero.webp" width="820" height="1100" alt="زياد وسيدرا، ١٢ يناير ٢٠٢٧"></section>
+
+<style>
+.panel{width:min(calc(100% - 28px),560px);margin:56px auto;border:34px solid transparent;border-image:url(assets/panel.webp) 70 fill / 34px round;padding:20px 8px 26px;text-align:center;filter:drop-shadow(0 18px 24px rgba(70,40,25,.28))}
+.panel h2{margin:0 0 18px;font:400 clamp(36px,10vw,46px)/1.2 "Aref Ruqaa",serif;color:var(--wine)}
+.cal{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-block:1px solid var(--gold);padding:10px 0}
+.cal div{font-size:21px;line-height:1.35}
+.cal small{display:block;font-size:14px;color:var(--soft)}
+.cal .d{font:700 72px/1 Amiri,serif;padding:0 20px;border-inline:1px solid var(--gold)}
+.hij{margin:10px 0 0;color:var(--soft);font-size:16px}
+.tm{margin:18px 0 0;font-size:17px;color:var(--soft)}
+.tm b{display:block;font:700 34px/1.2 Amiri,serif;color:var(--ink)}
+.rules{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rules li{font-size:15px;line-height:1.45;color:var(--soft)}
+.rules svg{display:block;width:52px;height:52px;margin:0 auto 8px}
+.count{display:flex;justify-content:center;gap:clamp(6px,3vw,16px);margin:34px 0 0}
+.count div{flex:1;max-width:84px;padding:10px 0 6px;border-radius:40px 40px 6px 6px;background:linear-gradient(#fffaf2,#efe6da);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(120,90,60,.15),0 2px 4px rgba(90,60,40,.15)}
+.count b{display:block;font:700 clamp(28px,8vw,38px)/1.1 Amiri,serif;font-variant-numeric:tabular-nums}
+.count small{font-size:14px;color:var(--soft)}
+.cap{margin:12px 0 0;color:var(--soft);font-size:16px}
+</style>
+<section class="panel" aria-labelledby="h-date">
+  <h2 id="h-date">موعدنا</h2>
+  <div class="cal"><div>الثلاثاء<small>اليوم</small></div><div class="d foiltxt">12</div><div>يناير<small>2027</small></div></div>
+  <p class="hij">الموافق ٤ شعبان ١٤٤٨هـ</p>
+  <p class="tm"><b>٩:٠٠ مساءً</b>بداية الاستقبال</p>
+  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6430"/><stop offset=".45" stop-color="#e8cf98"/><stop offset=".6" stop-color="#b98f4f"/><stop offset="1" stop-color="#7a5528"/></linearGradient></defs></svg>
+  <ul class="rules">
+    <li><svg viewBox="0 0 54 54" fill="none" stroke="url(#gg)" stroke-width="1.6"><circle cx="27" cy="27" r="25"/><circle cx="27" cy="19" r="5"/><path d="M19 39c0-6 3.5-10 8-10s8 4 8 10"/><path d="M9.5 44.5l35-35"/></svg>يُمنع اصطحاب الأطفال</li>
+    <li><svg viewBox="0 0 54 54" fill="none" stroke="url(#gg)" stroke-width="1.6"><circle cx="27" cy="27" r="25"/><rect x="14" y="19" width="26" height="18" rx="3"/><circle cx="27" cy="28" r="5"/><path d="M22 19l2-3h6l2 3"/><path d="M9.5 44.5l35-35"/></svg>يُمنع التصوير</li>
+    <li><svg viewBox="0 0 54 54" fill="none" stroke="url(#gg)" stroke-width="1.6"><circle cx="27" cy="27" r="25"/><rect x="14" y="18" width="26" height="18" rx="1.5"/><path d="M14 19l13 10 13-10"/><circle cx="27" cy="36" r="3.4" fill="url(#gg)"/></svg>الدعوة شخصية</li>
+  </ul>
+  <div class="count"><div><b id="cd">–</b><small>يوم</small></div><div><b id="ch">–</b><small>ساعة</small></div><div><b id="cm">–</b><small>دقيقة</small></div><div><b id="cs">–</b><small>ثانية</small></div></div>
+  <p class="cap" id="cap">على ليلة العمر</p>
+</section>
+
+<style>
+.venue{max-width:620px;margin:0 auto;box-shadow:0 30px 60px rgba(50,20,15,.35);background:#3c0e1b}
+.venue .shim{--m:url(assets/venue_foil.webp)}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:4px 16px 34px;margin-top:-6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 26px;border-radius:999px;text-decoration:none;font-size:17px;cursor:pointer;border:1px solid #b8955c}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.gold{background:var(--foil);color:#3a1420;border-color:transparent;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.ghost{color:#ead3a2;background:rgba(255,255,255,.04)}
+</style>
+<section class="venue" aria-label="مكان الحفل">
+  <div class="shim"><img src="assets/venue.webp" width="820" height="560" alt="قاعة القصر"></div>
+  <div class="acts">
+    <a class="btn gold" href="https://maps.app.goo.gl/sLkTxxk8Gu2etd6h9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>موقع القاعة – المدينة المنورة</a>
+    <a class="btn ghost" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D8%B2%D9%81%D8%A7%D9%81%20%D8%AF.%20%D8%B2%D9%8A%D8%A7%D8%AF%20%D8%A7%D9%84%D9%86%D8%B9%D9%85%D8%A7%D9%86&amp;dates=20270112T180000Z/20270112T230000Z&amp;location=%D9%82%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D9%82%D8%B5%D8%B1%D8%8C%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9&amp;details=https%3A%2F%2Fmaps.app.goo.gl%2FsLkTxxk8Gu2etd6h9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>أضف الموعد إلى التقويم</a>
+  </div>
+</section>
+
+<style>
+.rsvp form{display:grid;gap:18px;text-align:start;margin-top:6px}
+.rsvp .lead{margin:-8px 0 8px;color:var(--soft);font-size:16px}
+.fld>label,.fld legend{display:block;font-size:16px;margin-bottom:6px;padding:0}
+.fld fieldset{border:0;margin:0;padding:0}
+.fld input,.fld textarea{width:100%;font-size:17px;padding:11px 14px;border:1px solid #d8c7b3;border-radius:10px;background:rgba(255,255,255,.7);color:var(--ink);line-height:1.6;box-shadow:inset 0 1px 3px rgba(90,60,40,.12)}
+.fld textarea{min-height:96px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,149,92,.25)}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{display:grid;place-items:center;gap:2px;min-height:96px;border-radius:12px;cursor:pointer;font-size:17px;background:linear-gradient(#fffaf3,#f1e8dc);border:1px solid #dccbb6;box-shadow:0 2px 4px rgba(90,60,40,.12);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s}
+.opt label svg{width:30px;height:30px}
+.opt input:checked+label{background:linear-gradient(#5a1a2c,#3c0e1b);color:#efd9a8;border-color:#3c0e1b;transform:scale(1.03);box-shadow:0 8px 18px rgba(60,14,27,.35)}
+.opt input:focus-visible+label{outline:2px solid var(--gold);outline-offset:3px}
+.err{color:#9b2c3c;font-size:15px;margin:-6px 0 0;min-height:1.2em}
+.send{width:100%}
+.note{font-size:14px;color:var(--soft);margin:-8px 0 0;text-align:center}
+#done{display:none;margin-top:14px;font-size:16px;color:var(--soft)}
+#done.show{display:block}
+footer{text-align:center;padding:10px 20px 70px;color:var(--wine)}
+footer p{margin:0;font:400 clamp(26px,7vw,34px)/1.7 "Aref Ruqaa",serif}
+footer small{display:block;color:var(--soft);font-size:16px;margin-top:8px}
+</style>
+<section class="panel rsvp" id="rsvp" aria-labelledby="h-rsvp">
+  <h2 id="h-rsvp">تأكيد الحضور</h2>
+  <p class="lead">يصلنا ردّكم مباشرة على واتساب العائلة.</p>
+  <form id="f" novalidate>
+    <div class="fld"><label for="nm">الاسم الكريم</label><input id="nm" type="text" autocomplete="name" placeholder="اكتب اسمك"></div>
+    <div class="fld"><fieldset><legend>ردّكم على الدعوة</legend><div class="opt">
+      <input type="radio" name="a" id="yes" value="yes"><label for="yes"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="15" cy="15" r="13"/><path d="M9 15.5l4 4 8-9"/></svg>سأحضر بإذن الله</label>
+      <input type="radio" name="a" id="no" value="no"><label for="no"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="15" cy="15" r="13"/><path d="M10.5 10.5l9 9M19.5 10.5l-9 9"/></svg>أعتذر عن الحضور</label>
+    </div></fieldset></div>
+    <div class="fld"><label for="msg">رسالة للعريس <span style="color:var(--soft);font-size:14px">(اختياري)</span></label><textarea id="msg" placeholder="تهنئة أو دعاء"></textarea></div>
+    <p class="err" id="err" role="alert"></p>
+    <a class="btn gold send" id="send" href="#rsvp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>إرسال الرد عبر واتساب</a>
+    <p class="note">يفتح واتساب والرسالة جاهزة، اضغط إرسال.</p>
+  </form>
+  <p id="done" role="status">شكراً لكم. إن لم يُفتح واتساب، تواصلوا على 0503335559</p>
+</section>
+<footer><p>بارك الله لهما وبارك عليهما<br>وجمع بينهما في خير</p><small>بانتظار تشريفكم</small></footer>
+</main>
+
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* scroll-driven light on foil + hero parallax */
+{const sh=[...document.querySelectorAll('.shim')],hero=$('#hero');let raf=0;
+ const upd=()=>{raf=0;const vh=innerHeight;
+  for(const el of sh){const r=el.getBoundingClientRect();const t=1-(r.top+r.height/2)/(vh+r.height/2);el.style.setProperty('--p',(t*160-30).toFixed(1))}
+  const r=hero.getBoundingClientRect();hero.style.setProperty('--h',Math.min(1,Math.max(0,1-r.top/vh)).toFixed(3))};
+ addEventListener('scroll',()=>{raf||(raf=requestAnimationFrame(upd))},{passive:true});addEventListener('resize',upd);upd()}
+
+/* countdown */
+{const T=new Date('2027-01-12T21:00:00+03:00').getTime();const ar=n=>String(n).padStart(2,'0').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+ const tick=()=>{let s=Math.max(0,Math.floor((T-Date.now())/1000));if(!s)$('#cap').textContent='الليلة ليلتنا، حيّاكم الله';
+  $('#cd').textContent=ar(Math.floor(s/86400));s%=86400;$('#ch').textContent=ar(Math.floor(s/3600));s%=3600;$('#cm').textContent=ar(Math.floor(s/60));$('#cs').textContent=ar(s%60)};
+ tick();setInterval(tick,1000)}
+
+/* RSVP → WhatsApp */
+{const nm=$('#nm'),msg=$('#msg'),send=$('#send'),err=$('#err');
+ const ans=()=>{const r=document.querySelector('input[name=a]:checked');return r&&r.value};
+ const build=()=>{const a=ans();let t='السلام عليكم ورحمة الله\nالاسم: '+nm.value.trim()+'\n';
+  t+=a==='yes'?'الرد: سأحضر بإذن الله\n':'الرد: أعتذر عن الحضور، ألف مبروك وبالرفاه والبنين\n';
+  if(msg.value.trim())t+='رسالة للعريس: '+msg.value.trim()+'\n';
+  t+='— زفاف د. زياد وسيدرا، الثلاثاء 12/01/2027';send.href='https://wa.me/966503335559?text='+encodeURIComponent(t)};
+ [nm,msg].forEach(el=>el.addEventListener('input',()=>{err.textContent='';build()}));
+ document.querySelectorAll('input[name=a]').forEach(r=>r.addEventListener('change',()=>{err.textContent='';build()}));
+ send.addEventListener('click',e=>{build();
+  if(!nm.value.trim()){e.preventDefault();err.textContent='اكتب اسمك أولاً حتى نعرف صاحب الرد.';nm.focus();return}
+  if(!ans()){e.preventDefault();err.textContent='اختر: سأحضر أو أعتذر.';return}
+  setTimeout(()=>$('#done').classList.add('show'),600)});
+ $('#f').addEventListener('submit',e=>e.preventDefault());build()}
+}
+</script>
+</body>
+</html>
