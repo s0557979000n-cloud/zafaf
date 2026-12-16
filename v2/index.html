@@ -53,7 +53,6 @@ background:radial-gradient(circle,#e7d2a6 0 6px,#2a1418 7px 10px,#151014 11px,#2
 #music.on{animation:spin 3s linear infinite}
 #music:not(.on)::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--gold);z-index:1}
 #stage.done #music{opacity:1;pointer-events:auto}
-#music{display:none!important}
 @keyframes spin{to{transform:rotate(360deg)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -66,7 +65,7 @@ background:radial-gradient(circle,#e7d2a6 0 6px,#2a1418 7px 10px,#151014 11px,#2
   <button id="music" aria-label="تشغيل الموسيقى أو إيقافها" aria-pressed="false"></button>
   <p class="sr">تتشرف السيدة ميرفت بنت عبدالرحمن البيجاوي بدعوتكم لحضور حفل زفاف ابنها الدكتور زياد بن أسامة محمد النعمان على الآنسة سيدرا، وذلك مساء يوم الثلاثاء ١٢ يناير ٢٠٢٧م الموافق ٤ شعبان ١٤٤٨هـ في قاعة القصر بالمدينة المنورة. الدعوة شخصية.</p>
 </section>
-<audio id="aud" loop preload="none"></audio>
+<audio id="aud" loop preload="auto" src="a/music.mp3"></audio>
 <script type="importmap">{"imports":{"three":"../lib/three.module.js","three/addons/":"../lib/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
