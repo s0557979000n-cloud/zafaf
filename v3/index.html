@@ -30,6 +30,8 @@ button,input,textarea{font:inherit}
 <style>
 #stage{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#efe3d2 url(a/stage_bg.webp) center/cover;touch-action:pan-y}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rays{position:absolute;inset:-20%;pointer-events:none;background:repeating-conic-gradient(from 200deg at 12% -8%,rgba(255,246,226,.0) 0deg 7deg,rgba(255,246,226,.22) 9deg 11deg,rgba(255,246,226,0) 14deg 20deg);mix-blend-mode:soft-light;animation:rays 14s ease-in-out infinite alternate;mask:linear-gradient(180deg,#000,transparent 85%);-webkit-mask:linear-gradient(180deg,#000,transparent 85%)}
+@keyframes rays{from{transform:rotate(-3deg);opacity:.7}to{transform:rotate(3deg);opacity:1}}
 #stage .fallback{position:absolute;inset:0;display:none;place-items:center;padding:24px}
 #stage.nogl .fallback{display:grid}
 #stage.nogl .ov.top,#stage.nogl #hint1{display:none}
@@ -57,7 +59,7 @@ background:radial-gradient(circle,#e7d2a6 0 6px,#2a1418 7px 10px,#151014 11px,#2
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 <section id="stage" aria-label="الدعوة">
-  <canvas id="gl"></canvas>
+  <canvas id="gl"></canvas><div class="rays" aria-hidden="true"></div>
   <div class="fallback"><img src="a/card.webp" width="820" height="1400" alt=""></div>
   <div class="ov top"><h1>دعوة زفاف</h1><p>بكل الحب، نتشرّف بدعوتكم</p></div>
   <div class="ov bot" id="hint1"><span>المس الختم لفتح الدعوة</span></div>
@@ -65,14 +67,7 @@ background:radial-gradient(circle,#e7d2a6 0 6px,#2a1418 7px 10px,#151014 11px,#2
   <button id="music" aria-label="تشغيل الموسيقى أو إيقافها" aria-pressed="false"></button>
   <p class="sr">تتشرف السيدة ميرفت بنت عبدالرحمن البيجاوي بدعوتكم لحضور حفل زفاف ابنها الدكتور زياد بن أسامة محمد النعمان على الآنسة سيدرا، وذلك مساء يوم الثلاثاء ١٢ يناير ٢٠٢٧م الموافق ٤ شعبان ١٤٤٨هـ في قاعة القصر بالمدينة المنورة. الدعوة شخصية.</p>
 </section>
-<style>
-#roses{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
-#roses i{position:absolute;top:-12vh;display:block;animation:fall var(--d) linear var(--dl) infinite}
-#roses i b{display:block;width:var(--s);height:var(--s);background:center/contain no-repeat;animation:sway calc(var(--d) / 3) ease-in-out infinite alternate;filter:drop-shadow(0 6px 6px rgba(90,60,30,.25))}
-@keyframes fall{to{transform:translateY(125vh) rotate(var(--r))}}
-@keyframes sway{from{transform:translateX(-22px) rotate(-18deg)}to{transform:translateX(22px) rotate(18deg)}}
-</style>
-<div id="roses" aria-hidden="true"></div>
+
 <audio id="aud" loop preload="auto" src="a/music.mp3"></audio>
 <script type="importmap">{"imports":{"three":"../lib/three.module.js","three/addons/":"../lib/jsm/"}}</script>
 <script type="module">
@@ -106,7 +101,10 @@ const tex=(f,srgb=true,flip=true)=>{const t=TL.load((f.startsWith('a/')?'':'../a
 
 // background silk
 const bgM=new THREE.MeshStandardMaterial({map:tex('a/stage_bg.webp'),color:0xffffff,roughness:.85,metalness:0,envMapIntensity:.15});
-const bg=new THREE.Mesh(new THREE.PlaneGeometry(9,19),bgM);bg.position.z=-.5;bg.receiveShadow=true;scene.add(bg);
+bgM.dispose&&0;const bgU={t:{value:0},tx:{value:tex('a/stage_bg.webp')}};
+const bgS=new THREE.ShaderMaterial({uniforms:bgU,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'precision highp float;varying vec2 v;uniform sampler2D tx;uniform float t;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p*=2.02;a*=.5;}return s;}void main(){vec2 q=vec2(v.x*4.,v.y*16.-t*.22);float e=.01,f0=fbm(q),fx=fbm(q+vec2(e,0.)),fy=fbm(q+vec2(0.,e));vec2 g=vec2(fx-f0,fy-f0)/e;float w=smoothstep(.62,.25,v.y);vec3 c=texture2D(tx,vec2(.5+(v.x-.5)*.52,v.y)+g*.006*(.3+w)).rgb;float caus=pow(max(0.,1.-abs(sin((f0+fbm(q*1.6-t*.08))*9.))),6.);c=mix(c,vec3(.96,.93,.88),.3)+vec3(1.,.97,.9)*caus*.07*(.4+w);gl_FragColor=vec4(c,1.);}'});
+const bg=new THREE.Mesh(new THREE.PlaneGeometry(9,19),bgS);bg.position.z=-.5;bg.receiveShadow=true;scene.add(bg);
 
 // lights
 scene.add(new THREE.HemisphereLight(0xfff1e0,0x6a5040,.55));
@@ -148,6 +146,10 @@ const half=f=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(SS,SS),new THREE.M
   m.castShadow=true;m.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:m.material.map,alphaTest:.45});m.position.set(0,EH/2-FH+.02,.035);env.add(m);return m};
 const sealL=half('a/seal_l.webp'),sealR=half('a/seal_r.webp');
 
+// real roses tucked on the envelope
+[['a/rrose0.webp',-EW*.4,-EH*.36,.36,.3],['a/rrose5.webp',-EW*.26,-EH*.42,.27,-.4],['a/rrose2.webp',-EW*.46,-EH*.16,.2,.9],['a/rrose4.webp',EW*.43,-EH*.4,.24,-.2]].forEach(([f,x,y,sz,rot])=>{
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(sz,sz),new THREE.MeshStandardMaterial({map:tex(f),transparent:true,alphaTest:.35,roughness:.7}));
+ m.position.set(x,y,.05);m.rotation.z=rot;m.castShadow=true;m.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:m.material.map,alphaTest:.35});env.add(m)});
 // gold dust
 const dot=document.createElement('canvas');dot.width=dot.height=64;{const g=dot.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,240,200,1)');r.addColorStop(.25,'rgba(255,215,140,.6)');r.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}
 const N=160,pos=new Float32Array(N*3),seed=new Float32Array(N);
@@ -241,11 +243,28 @@ function frame(){
    for(let i=0;i<BN;i++){const v=bvel[i];bpos[i*3]=v[0]*bt*.55;bpos[i*3+1]=sy+v[1]*bt*.55-bt*bt*.35;bpos[i*3+2]=.1+v[2]*bt*.4}bg2.attributes.position.needsUpdate=true}else burst.material.opacity=0;
   const sw=Math.min(1,Math.max(0,(k-3.6)/1.4));if(sw>0&&sw<1){glint.intensity=2.2+Math.sin(sw*Math.PI)*10;glint.position.set(-1.6+sw*3.2,1.2-sw*2.4,1.3)}else glint.intensity=2.2;
  }
- grade.uniforms.t.value=T%10;
+ bgU.t.value=T; grade.uniforms.t.value=T%10;
  comp.render();
 }
 let visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(stage);
 renderer.setAnimationLoop(()=>{if(visible)frame()});
+/* two gold wedding rings over the couple card */
+{const cv=document.getElementById('rings');if(cv){const rr=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});rr.setPixelRatio(Math.min(devicePixelRatio,2));rr.toneMapping=THREE.ACESFilmicToneMapping;rr.toneMappingExposure=1.45;
+ const sc=new THREE.Scene();const pm2=new THREE.PMREMGenerator(rr);sc.environment=pm2.fromScene(new RoomEnvironment(),.02).texture;sc.environmentIntensity=1.2;const cam2=new THREE.PerspectiveCamera(30,1,.1,20);cam2.position.set(0,.15,4.2);
+ const gm=new THREE.MeshPhysicalMaterial({color:0xffd98a,metalness:1,roughness:.12,clearcoat:.6,clearcoatRoughness:.15});
+ const g2=gm.clone();g2.color.set(0xf6d9a0);
+ const r1=new THREE.Mesh(new THREE.TorusGeometry(.55,.085,48,160),gm),r2=new THREE.Mesh(new THREE.TorusGeometry(.48,.07,48,160),g2);
+ const dia=new THREE.Mesh(new THREE.OctahedronGeometry(.11,0),new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0,transmission:1,thickness:.3,ior:2.4,envMapIntensity:3}));
+ dia.position.set(0,.55+.1,0);dia.scale.set(1,1.25,1);r1.add(dia);
+ const grp=new THREE.Group();r1.position.x=-.26;r2.position.x=.26;grp.add(r1,r2);sc.add(grp);
+ const kl=new THREE.DirectionalLight(0xfff2dc,3);kl.position.set(-2,3,4);sc.add(kl,new THREE.AmbientLight(0xffffff,.4));
+ const sp=new THREE.PointLight(0xffffff,6,6);sc.add(sp);
+ const spk=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(Array.from({length:180},()=>(Math.random()-.5)*2.6)),3)),new THREE.PointsMaterial({map:new THREE.CanvasTexture(dot),size:.06,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));sc.add(spk);
+ let vis2=false;new IntersectionObserver(es=>{vis2=es[0].isIntersecting}).observe(cv);
+ const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;rr.setSize(w,h,false);cam2.aspect=w/h;cam2.updateProjectionMatrix()};fit();addEventListener('resize',fit);
+ const c0=new THREE.Clock();rr.setAnimationLoop(()=>{if(!vis2)return;const t=c0.getElapsedTime();
+  r1.rotation.set(1.12+Math.sin(t*.7)*.12,-.38+Math.sin(t*.55)*.45,.28);r2.rotation.set(.98+Math.cos(t*.6)*.12,.42+Math.sin(t*.55+1.2)*.45,-.32);grp.position.y=Math.sin(t*1.2)*.05;
+  sp.position.set(Math.sin(t*1.3)*2,1+Math.cos(t*.9),2);spk.rotation.y=t*.15;spk.material.opacity=.55+Math.sin(t*3)*.25;rr.render(sc,cam2)})}}
 </script>
 
 <style>
@@ -279,7 +298,20 @@ body.ready .card{opacity:1;transform:none}
 .arch .tap{position:absolute;z-index:3;left:50%;bottom:9%;translate:-50% 0;color:#f1dcb0;font-size:15px;background:rgba(40,8,18,.45);border:1px solid rgba(232,207,152,.4);padding:6px 16px;border-radius:999px;transition:opacity .6s}
 .arch.open .tap{opacity:0}
 </style>
-<section class="arch shim" id="hero" aria-label="زياد وسيدرا"><div class="pic"><img src="a/names.webp" width="1080" height="1020" alt="زياد وسيدرا، ١٢ يناير ٢٠٢٧"><canvas id="water" width="1080" height="1020" aria-hidden="true"></canvas></div><div class="cur l"></div><div class="cur r"></div></section>
+<style>
+.lakeband{position:relative;padding:56px 0;margin:0;overflow:hidden}
+.lakeband>.lake{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.lakeband>section{position:relative;z-index:1}
+.lakeband .archcard{margin-top:0}
+.fl{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3;perspective:700px}
+.fl i{position:absolute;top:-80px;animation:fall2 var(--d) linear var(--dl) infinite}
+.fl i b{display:block;width:var(--s);height:var(--s);background:center/contain no-repeat;filter:var(--f) drop-shadow(0 6px 6px rgba(120,60,70,.28));animation:sway2 calc(var(--d) / 3) ease-in-out infinite alternate}
+@keyframes fall2{to{transform:translateY(var(--h)) rotate(var(--r))}}
+@keyframes sway2{from{transform:translateX(-18px) rotateY(-40deg) rotate(-14deg)}to{transform:translateX(18px) rotateY(40deg) rotate(14deg)}}
+.dimg,.pinkcard,.cpl{position:relative}
+#rings{position:absolute;left:14px;right:14px;top:0;height:33%;width:calc(100% - 28px);pointer-events:none;z-index:2}
+</style>
+<div class="lakeband"><canvas class="lake" aria-hidden="true"></canvas><section class="arch shim" id="hero" aria-label="زياد وسيدرا"><div class="pic"><img src="a/names.webp" width="1080" height="1020" alt="زياد وسيدرا، ١٢ يناير ٢٠٢٧"><canvas id="water" width="1080" height="1020" aria-hidden="true"></canvas></div><div class="cur l"></div><div class="cur r"></div></section></div>
 
 <style>
 .dimg,.cpl{max-width:620px;margin:56px auto 0;padding:0 14px}.dimg img,.cpl img{width:100%;border-radius:14px;box-shadow:0 24px 50px rgba(90,60,30,.25)}
@@ -302,32 +334,38 @@ body.ready .card{opacity:1;transform:none}
 .count small{font-size:14px;color:var(--soft)}
 .cap{margin:12px 0 0;color:var(--soft);font-size:16px}
 </style>
-<section class="dimg" aria-label="موعدنا"><img src="a/details.webp" width="1080" height="1917" alt="موعدنا: يوم الثلاثاء ١٢ يناير ٢٠٢٧م الموافق ٤ شعبان ١٤٤٨هـ، الساعة التاسعة مساءً، قاعة القصر بالمدينة المنورة. الدعوة شخصية، يُمنع اصطحاب الأطفال، يُمنع التصوير"></section>
-<section class="panel" aria-labelledby="h-date">
+<section class="dimg" aria-label="موعدنا"><div class="fl" data-n="12"></div><img src="a/details.webp" width="1080" height="1917" alt="موعدنا: يوم الثلاثاء ١٢ يناير ٢٠٢٧م الموافق ٤ شعبان ١٤٤٨هـ، الساعة التاسعة مساءً، قاعة القصر بالمدينة المنورة. الدعوة شخصية، يُمنع اصطحاب الأطفال، يُمنع التصوير"></section>
+<style>
+.archcard{position:relative;width:min(100% - 28px,560px);margin:56px auto 0;aspect-ratio:1080/1140;background:url(a/archtop.webp) center/cover;border-radius:16px;box-shadow:0 26px 60px rgba(90,60,30,.28);display:grid;justify-items:center;align-content:start;padding:29% 22% 0;text-align:center}
+.archcard h2{margin:0;font:400 clamp(30px,8vw,42px)/1.2 "Aref Ruqaa",serif;background:linear-gradient(180deg,#a07a3a,#6a4615);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,250,240,.8))}
+.archcard .count{gap:clamp(4px,1.6vw,10px);margin-top:12px;width:100%}
+.archcard .count div{flex:1;padding:8px 0 4px;border-radius:30px 30px 6px 6px;background:rgba(255,251,244,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1px solid rgba(184,149,92,.55)}
+.archcard .count b{font-size:clamp(20px,6vw,30px);color:#4a2c12}
+.archcard .count small{font-size:12px;color:#6a4a30}
+.archcard .vn{margin:clamp(14px,4vw,26px) 0 0;font:700 clamp(30px,8.4vw,44px)/1.2 "Aref Ruqaa",serif;background:linear-gradient(180deg,#b08a48,#6a4615);-webkit-background-clip:text;background-clip:text;color:transparent}
+.archcard .vc{margin:0;color:#5a3a22;font-size:clamp(14px,3.8vw,17px);font-weight:700}
+.archcard .acts{flex-direction:column;align-items:stretch;padding:10px 0 0;margin:0;gap:8px;width:100%}
+.archcard .btn{min-height:42px;font-size:clamp(13px,3.6vw,16px);padding:6px 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;text-decoration:none;cursor:pointer;border:1px solid #b8955c}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.gold{background:var(--foil);color:#3a1420;border-color:transparent;font-weight:700;box-shadow:0 6px 16px rgba(90,60,30,.25),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.ghost{color:#5a3a22;background:rgba(255,251,244,.75)}
+</style>
+<div class="lakeband"><canvas class="lake" aria-hidden="true"></canvas><section class="archcard" aria-labelledby="h-date">
   <h2 id="h-date">على ليلة العمر</h2>
   <div class="count"><div><b id="cd">–</b><small>يوم</small></div><div><b id="ch">–</b><small>ساعة</small></div><div><b id="cm">–</b><small>دقيقة</small></div><div><b id="cs">–</b><small>ثانية</small></div></div>
-  <p class="cap" id="cap">يوم · ساعة · دقيقة · ثانية</p>
-</section>
-
-<style>
-.venue{max-width:620px;margin:0 auto;box-shadow:0 30px 70px rgba(90,60,30,.25);background:#efe3d2;border-radius:14px;overflow:hidden}
-.venue .shim{--m:url(a/palace_foil.webp)}
-.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:4px 16px 34px;margin-top:-6px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 26px;border-radius:999px;text-decoration:none;font-size:17px;cursor:pointer;border:1px solid #b8955c}
-.btn svg{width:20px;height:20px;flex:none}
-.btn.gold{background:var(--foil);color:#3a1420;border-color:transparent;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.5)}
-.btn.ghost{color:#6a4a30;background:rgba(255,255,255,.5)}
-</style>
-<section class="venue" aria-label="مكان الحفل">
-  <div class="shim"><img src="a/palace.webp" width="900" height="720" alt="قاعة القصر"></div>
+  <p class="vn">قاعة القصر</p><p class="vc">المدينة المنورة · الساعة ٩:٣٠ مساءً</p>
   <div class="acts">
-    <a class="btn gold" href="https://maps.app.goo.gl/sLkTxxk8Gu2etd6h9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>موقع القاعة – المدينة المنورة</a>
+    <a class="btn gold" href="https://maps.app.goo.gl/sLkTxxk8Gu2etd6h9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>افتح موقع القاعة</a>
     <a class="btn ghost" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D8%B2%D9%81%D8%A7%D9%81%20%D8%AF.%20%D8%B2%D9%8A%D8%A7%D8%AF%20%D8%A7%D9%84%D9%86%D8%B9%D9%85%D8%A7%D9%86&amp;dates=20270112T183000Z/20270112T233000Z&amp;location=%D9%82%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D9%82%D8%B5%D8%B1%D8%8C%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9&amp;details=https%3A%2F%2Fmaps.app.goo.gl%2FsLkTxxk8Gu2etd6h9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>أضف الموعد إلى التقويم</a>
   </div>
-</section>
+</section></div>
 
 <style>
-.rsvp form{display:grid;gap:18px;text-align:start;margin-top:6px}
+.pinkcard{--s:calc(min(100vw - 20px,520px) / 736);width:min(100% - 20px,520px);margin:56px auto;border-style:solid;border-width:calc(var(--s) * 285) calc(var(--s) * 108);border-image:url(a/pink.webp) 285 108 fill / calc(var(--s) * 285) calc(var(--s) * 108) stretch;text-align:center;filter:drop-shadow(0 20px 26px rgba(120,60,60,.22));margin-top:calc(56px)}
+.pinkcard{padding:0 4px}.pinkcard h2{margin:calc(var(--s) * -40) 0 6px;font:400 clamp(30px,8vw,42px)/1.2 "Aref Ruqaa",serif;color:#7a2a3e}
+.pinkcard .lead{margin:0 0 6px;color:#6a3a42;font-size:15px}
+.rsvp form,.rsvp h2,.rsvp .lead,.rsvp #done{position:relative;z-index:1}.rsvp form{display:grid;gap:18px;text-align:start;margin-top:6px}
 .rsvp .lead{margin:-8px 0 8px;color:var(--soft);font-size:16px}
 .fld>label,.fld legend{display:block;font-size:16px;margin-bottom:6px;padding:0}
 .fld fieldset{border:0;margin:0;padding:0}
@@ -336,7 +374,7 @@ body.ready .card{opacity:1;transform:none}
 .fld input:focus,.fld textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,149,92,.25)}
 .opt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt input{position:absolute;opacity:0;pointer-events:none}
-.opt label{display:grid;place-items:center;gap:2px;min-height:96px;border-radius:12px;cursor:pointer;font-size:17px;background:linear-gradient(#fffaf3,#f1e8dc);border:1px solid #dccbb6;box-shadow:0 2px 4px rgba(90,60,40,.12);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s}
+.opt label{display:grid;place-items:center;gap:2px;min-height:84px;font-size:15px!important;border-radius:12px;cursor:pointer;font-size:17px;background:linear-gradient(#fffaf3,#f1e8dc);border:1px solid #dccbb6;box-shadow:0 2px 4px rgba(90,60,40,.12);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s}
 .opt label svg{width:30px;height:30px}
 .opt input:checked+label{background:linear-gradient(#5a1a2c,#3c0e1b);color:#efd9a8;border-color:#3c0e1b;transform:scale(1.03);box-shadow:0 8px 18px rgba(60,14,27,.35)}
 .opt input:focus-visible+label{outline:2px solid var(--gold);outline-offset:3px}
@@ -349,7 +387,7 @@ footer{text-align:center;padding:40px 20px 70px;color:#8a6430}
 footer p{margin:0;font:400 clamp(26px,7vw,34px)/1.7 "Aref Ruqaa",serif}
 footer small{display:block;color:#7d5d4a;font-size:16px;margin-top:8px}
 </style>
-<section class="panel rsvp" id="rsvp" aria-labelledby="h-rsvp">
+<section class="pinkcard rsvp" id="rsvp" aria-labelledby="h-rsvp"><div class="fl" data-n="7" style="z-index:0"></div>
   <h2 id="h-rsvp">تأكيد الحضور</h2>
   <p class="lead">يصلنا ردّكم مباشرة على الواتساب</p>
   <form id="f" novalidate>
@@ -365,7 +403,7 @@ footer small{display:block;color:#7d5d4a;font-size:16px;margin-top:8px}
   </form>
   <p id="done" role="status">شكراً لكم. إن لم يُفتح واتساب، تواصلوا على 0503335559</p>
 </section>
-<section class="cpl" aria-label="بارك الله لهما"><img src="a/couple.webp" width="1080" height="1848" alt="بارك الله لهما وبارك عليهما وجمع بينهما في خير، زياد وسيدرا ١٢ ٠١ ٢٠٢٧"></section>
+<section class="cpl" aria-label="بارك الله لهما"><canvas id="rings" aria-hidden="true"></canvas><img src="a/couple.webp" width="1080" height="1848" alt="بارك الله لهما وبارك عليهما وجمع بينهما في خير، زياد وسيدرا ١٢ ٠١ ٢٠٢٧"></section>
 <footer><p>بارك الله لهما وبارك عليهما<br>وجمع بينهما في خير</p><small>بانتظار تشريفكم</small></footer>
 </main>
 
@@ -381,27 +419,67 @@ const $=s=>document.querySelector(s);
  addEventListener('scroll',()=>{raf||(raf=requestAnimationFrame(upd))},{passive:true});addEventListener('resize',upd);upd()}
 
 
-/* falling roses after the envelope opens */
-{const box=$('#roses'),st=$('#stage');let on=false;
- const start=()=>{if(on||matchMedia('(prefers-reduced-motion: reduce)').matches)return;on=true;
-  for(let i=0;i<14;i++){const e=document.createElement('i'),b=document.createElement('b');
-   e.style.left=(Math.random()*96)+'vw';e.style.setProperty('--d',(10+Math.random()*9).toFixed(1)+'s');e.style.setProperty('--dl',(-Math.random()*14).toFixed(1)+'s');e.style.setProperty('--r',(Math.random()*540-270|0)+'deg');
-   b.style.setProperty('--s',(26+Math.random()*30|0)+'px');b.style.backgroundImage='url(a/rose'+(i%4)+'.webp)';e.appendChild(b);box.appendChild(e)}};
- new MutationObserver(()=>{if(st.classList.contains('open'))setTimeout(start,1200)}).observe(st,{attributes:true});
- if(st.classList.contains('nogl'))start()}
-/* moving water around the swans */
-{const cv=$('#water');if(cv){const ctx=cv.getContext('2d');const src=new Image();src.src='a/water.webp';
- const W=1080,H=1020,Y0=462;let vis=false,t0=performance.now();
- new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv);
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const draw=now=>{requestAnimationFrame(draw);if(!vis||!src.complete||reduce)return;const t=(now-t0)/1000;
-  ctx.clearRect(0,0,W,H);
-  for(let y=Y0;y<H;y+=2){const k=(y-Y0)/(H-Y0);const dx=Math.sin(y*.085-t*2.1)*(1.2+k*4.2)+Math.sin(y*.031+t*1.3)*(0.8+k*2.4);
-   ctx.drawImage(src,0,y,W,2,dx,y+Math.sin(y*.05+t*1.7)*k*1.2,W,2)}
-  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.06;
-  for(let i=0;i<9;i++){const yy=Y0+40+i*58+Math.sin(t*.8+i)*8;const g=ctx.createLinearGradient(0,yy-3,0,yy+3);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(260+Math.sin(t*.6+i*2)*40,yy-3,560,6)}
-  ctx.globalCompositeOperation='destination-in';ctx.globalAlpha=1;ctx.drawImage(src,0,0);ctx.globalCompositeOperation='source-over'};
- requestAnimationFrame(draw)}}
+
+/* pink flowers falling inside the flower cards */
+{const sp=['pflower0','pflower1','pflower2','pflower3'];const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('.fl').forEach(box=>{if(rm)return;let on=false;
+  new IntersectionObserver(es=>{if(on||!es[0].isIntersecting)return;on=true;const n=+box.dataset.n,H=box.offsetHeight+160;
+   for(let i=0;i<n;i++){const e=document.createElement('i'),b=document.createElement('b');const near=Math.random()<.2;
+    e.style.left=(Math.random()*92)+'%';e.style.setProperty('--d',(7+Math.random()*7).toFixed(1)+'s');e.style.setProperty('--dl',(-Math.random()*12).toFixed(1)+'s');
+    e.style.setProperty('--h',H+'px');e.style.setProperty('--r',(Math.random()*400-200|0)+'deg');
+    b.style.setProperty('--s',(near?56+Math.random()*22:20+Math.random()*22|0)+'px');b.style.setProperty('--f',near?'blur(2px)':'none');
+    b.style.backgroundImage='url(a/'+sp[i%4]+'.webp)';e.appendChild(b);box.appendChild(e)}},{threshold:.15}).observe(box)})}
+/* faded moving lake behind the swan cards */
+{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const img=new Image();img.src='a/lake.webp';
+ const FS=`precision mediump float;varying vec2 v;uniform sampler2D tx;uniform float t;uniform vec2 res;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+ float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p*=2.02;a*=.5;}return s;}
+ void main(){float ar=res.x/res.y,ta=1080./870.;vec2 uv=v;if(ar<ta){uv.x=.5+(v.x-.5)*ar/ta;}else{uv.y=.5+(v.y-.5)*ta/ar;}
+  vec2 q=vec2(uv.x*5.,uv.y*14.-t*.25);float e=.01,f0=fbm(q+t*.05),fx=fbm(q+vec2(e,0.)+t*.05),fy=fbm(q+vec2(0.,e)+t*.05);vec2 g=vec2(fx-f0,fy-f0)/e;
+  vec3 c=texture2D(tx,uv+g*.006).rgb;float caus=pow(max(0.,1.-abs(sin((f0+fbm(q*1.7-t*.1))*9.))),6.);
+  c=mix(c,vec3(.965,.935,.885),.25)+vec3(1.,.97,.9)*caus*.08;gl_FragColor=vec4(c,1.);}`;
+ document.querySelectorAll('canvas.lake').forEach(cv=>{const gl=cv.getContext('webgl');if(!gl){cv.style.background='url(a/lake.webp) center/cover';return}
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+  const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  const T=gl.createTexture();let ok=false;const up=()=>{gl.bindTexture(gl.TEXTURE_2D,T);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);ok=true};
+  if(img.complete&&img.naturalWidth)up();else img.addEventListener('load',up);
+  const ut=gl.getUniformLocation(pr,'t'),ur=gl.getUniformLocation(pr,'res');let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv);
+  const fit=()=>{const k=Math.min(devicePixelRatio,1.5)*.6;cv.width=cv.clientWidth*k|0;cv.height=cv.clientHeight*k|0};fit();addEventListener('resize',fit);
+  const loop=now=>{requestAnimationFrame(loop);if(!vis||!ok)return;if(rm&&now>2000)return;gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(ut,now/1000);gl.uniform2f(ur,cv.width,cv.height);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};requestAnimationFrame(loop)})}
+/* living water around the swans (WebGL) */
+{const cv=$('#water');const gl=cv&&cv.getContext('webgl',{premultipliedAlpha:false,alpha:true});
+ if(gl&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const vs='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+  const fs=`precision highp float;varying vec2 v;uniform sampler2D img,msk;uniform float t;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+  float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}
+  void main(){vec4 m=texture2D(msk,v);float w=m.r,sw=m.g;float depth=clamp((v.y-.45)/.55,0.,1.);
+   vec2 q=vec2(v.x*7.,v.y*28.-t*.35);float e=.01;
+   float f0=fbm(q+vec2(t*.15,0.)),fx=fbm(q+vec2(e,0.)+vec2(t*.15,0.)),fy=fbm(q+vec2(0.,e)+vec2(t*.15,0.));
+   vec2 grad=vec2(fx-f0,fy-f0)/e;
+   vec2 c1=vec2(.355,.665),c2=vec2(.64,.665);float d1=distance(v*vec2(1.,.94),c1*vec2(1.,.94)),d2=distance(v*vec2(1.,.94),c2*vec2(1.,.94));
+   float ring=sin(d1*170.-t*3.2)*exp(-d1*11.)+sin(d2*170.-t*3.2+1.7)*exp(-d2*11.);
+   vec2 off=grad*.0035*(.3+depth)+vec2(0.,ring*.0022);
+   vec2 bob=vec2(0.,sin(t*1.1)*.0016*sw);
+   vec2 uv=v+off*w-bob;
+   vec3 col=texture2D(img,uv).rgb;
+   float spec=pow(max(0.,dot(normalize(vec3(-grad*.9,1.)),normalize(vec3(.2,-.6,1.)))),60.)*w*(.25+depth*.5);
+   col+=vec3(1.,.97,.9)*spec*.55+vec3(1.)*max(ring,0.)*.04*w;
+   float a=max(w,sw);gl_FragColor=vec4(col,a);}`;
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  const tx=(u,unit,src,cb)=>{const T=gl.createTexture(),im=new Image();im.onload=()=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,T);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(gl.getUniformLocation(pr,u),unit);cb()};im.src=src};
+  let ready=0,vis=false;tx('img',0,'a/names.webp',()=>ready++);tx('msk',1,'a/masks.webp',()=>ready++);
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv);
+  const ut=gl.getUniformLocation(pr,'t');gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  const loop=now=>{requestAnimationFrame(loop);if(!vis||ready<2)return;gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(ut,now/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+  requestAnimationFrame(loop)}}
 /* curtains */
 {const ar=$('#hero');new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.intersectionRatio>.45){setTimeout(()=>ar.classList.add('open'),250);o.disconnect()}})},{threshold:[0,.45,.7]}).observe(ar)}
 /* countdown */
