@@ -65,6 +65,14 @@ background:radial-gradient(circle,#e7d2a6 0 6px,#2a1418 7px 10px,#151014 11px,#2
   <button id="music" aria-label="تشغيل الموسيقى أو إيقافها" aria-pressed="false"></button>
   <p class="sr">تتشرف السيدة ميرفت بنت عبدالرحمن البيجاوي بدعوتكم لحضور حفل زفاف ابنها الدكتور زياد بن أسامة محمد النعمان على الآنسة سيدرا، وذلك مساء يوم الثلاثاء ١٢ يناير ٢٠٢٧م الموافق ٤ شعبان ١٤٤٨هـ في قاعة القصر بالمدينة المنورة. الدعوة شخصية.</p>
 </section>
+<style>
+#roses{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+#roses i{position:absolute;top:-12vh;display:block;animation:fall var(--d) linear var(--dl) infinite}
+#roses i b{display:block;width:var(--s);height:var(--s);background:center/contain no-repeat;animation:sway calc(var(--d) / 3) ease-in-out infinite alternate;filter:drop-shadow(0 6px 6px rgba(90,60,30,.25))}
+@keyframes fall{to{transform:translateY(125vh) rotate(var(--r))}}
+@keyframes sway{from{transform:translateX(-22px) rotate(-18deg)}to{transform:translateX(22px) rotate(18deg)}}
+</style>
+<div id="roses" aria-hidden="true"></div>
 <audio id="aud" loop preload="auto" src="a/music.mp3"></audio>
 <script type="importmap">{"imports":{"three":"../lib/three.module.js","three/addons/":"../lib/jsm/"}}</script>
 <script type="module">
@@ -260,7 +268,8 @@ body.ready .card{opacity:1;transform:none}
 
 <style>
 .arch{position:relative;overflow:hidden;max-width:620px;margin:0 auto;box-shadow:0 30px 70px rgba(90,60,30,.25)}
-.arch img{width:100%;transform:scale(calc(1.06 - var(--h,0) * .06));transform-origin:50% 30%}
+.arch .pic{position:relative;transform:scale(calc(1.06 - var(--h,0) * .06));transform-origin:50% 30%}.arch img{width:100%}
+#water{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .arch.shim{--m:url(a/names_foil.webp)}
 .cur{position:absolute;top:0;bottom:0;width:52.5%;background:center/cover;z-index:2;transition:transform 3.2s cubic-bezier(.6,.02,.15,1),opacity 3.2s ease;width:58%}
 .cur.l{left:0;background:linear-gradient(90deg,#f7eee2 55%,rgba(247,238,226,.0));transform-origin:0 50%}
@@ -270,7 +279,7 @@ body.ready .card{opacity:1;transform:none}
 .arch .tap{position:absolute;z-index:3;left:50%;bottom:9%;translate:-50% 0;color:#f1dcb0;font-size:15px;background:rgba(40,8,18,.45);border:1px solid rgba(232,207,152,.4);padding:6px 16px;border-radius:999px;transition:opacity .6s}
 .arch.open .tap{opacity:0}
 </style>
-<section class="arch shim" id="hero" aria-label="زياد وسيدرا"><img src="a/names.webp" width="1080" height="1020" alt="زياد وسيدرا، ١٢ يناير ٢٠٢٧"><div class="cur l"></div><div class="cur r"></div></section>
+<section class="arch shim" id="hero" aria-label="زياد وسيدرا"><div class="pic"><img src="a/names.webp" width="1080" height="1020" alt="زياد وسيدرا، ١٢ يناير ٢٠٢٧"><canvas id="water" width="1080" height="1020" aria-hidden="true"></canvas></div><div class="cur l"></div><div class="cur r"></div></section>
 
 <style>
 .dimg,.cpl{max-width:620px;margin:56px auto 0;padding:0 14px}.dimg img,.cpl img{width:100%;border-radius:14px;box-shadow:0 24px 50px rgba(90,60,30,.25)}
@@ -313,7 +322,7 @@ body.ready .card{opacity:1;transform:none}
   <div class="shim"><img src="a/palace.webp" width="900" height="720" alt="قاعة القصر"></div>
   <div class="acts">
     <a class="btn gold" href="https://maps.app.goo.gl/sLkTxxk8Gu2etd6h9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>موقع القاعة – المدينة المنورة</a>
-    <a class="btn ghost" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D8%B2%D9%81%D8%A7%D9%81%20%D8%AF.%20%D8%B2%D9%8A%D8%A7%D8%AF%20%D8%A7%D9%84%D9%86%D8%B9%D9%85%D8%A7%D9%86&amp;dates=20270112T180000Z/20270112T230000Z&amp;location=%D9%82%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D9%82%D8%B5%D8%B1%D8%8C%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9&amp;details=https%3A%2F%2Fmaps.app.goo.gl%2FsLkTxxk8Gu2etd6h9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>أضف الموعد إلى التقويم</a>
+    <a class="btn ghost" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D8%B2%D9%81%D8%A7%D9%81%20%D8%AF.%20%D8%B2%D9%8A%D8%A7%D8%AF%20%D8%A7%D9%84%D9%86%D8%B9%D9%85%D8%A7%D9%86&amp;dates=20270112T183000Z/20270112T233000Z&amp;location=%D9%82%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D9%82%D8%B5%D8%B1%D8%8C%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9&amp;details=https%3A%2F%2Fmaps.app.goo.gl%2FsLkTxxk8Gu2etd6h9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>أضف الموعد إلى التقويم</a>
   </div>
 </section>
 
@@ -371,10 +380,32 @@ const $=s=>document.querySelector(s);
   const r=hero.getBoundingClientRect();hero.style.setProperty('--h',Math.min(1,Math.max(0,1-r.top/vh)).toFixed(3))};
  addEventListener('scroll',()=>{raf||(raf=requestAnimationFrame(upd))},{passive:true});addEventListener('resize',upd);upd()}
 
+
+/* falling roses after the envelope opens */
+{const box=$('#roses'),st=$('#stage');let on=false;
+ const start=()=>{if(on||matchMedia('(prefers-reduced-motion: reduce)').matches)return;on=true;
+  for(let i=0;i<14;i++){const e=document.createElement('i'),b=document.createElement('b');
+   e.style.left=(Math.random()*96)+'vw';e.style.setProperty('--d',(10+Math.random()*9).toFixed(1)+'s');e.style.setProperty('--dl',(-Math.random()*14).toFixed(1)+'s');e.style.setProperty('--r',(Math.random()*540-270|0)+'deg');
+   b.style.setProperty('--s',(26+Math.random()*30|0)+'px');b.style.backgroundImage='url(a/rose'+(i%4)+'.webp)';e.appendChild(b);box.appendChild(e)}};
+ new MutationObserver(()=>{if(st.classList.contains('open'))setTimeout(start,1200)}).observe(st,{attributes:true});
+ if(st.classList.contains('nogl'))start()}
+/* moving water around the swans */
+{const cv=$('#water');if(cv){const ctx=cv.getContext('2d');const src=new Image();src.src='a/water.webp';
+ const W=1080,H=1020,Y0=462;let vis=false,t0=performance.now();
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const draw=now=>{requestAnimationFrame(draw);if(!vis||!src.complete||reduce)return;const t=(now-t0)/1000;
+  ctx.clearRect(0,0,W,H);
+  for(let y=Y0;y<H;y+=2){const k=(y-Y0)/(H-Y0);const dx=Math.sin(y*.085-t*2.1)*(1.2+k*4.2)+Math.sin(y*.031+t*1.3)*(0.8+k*2.4);
+   ctx.drawImage(src,0,y,W,2,dx,y+Math.sin(y*.05+t*1.7)*k*1.2,W,2)}
+  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.06;
+  for(let i=0;i<9;i++){const yy=Y0+40+i*58+Math.sin(t*.8+i)*8;const g=ctx.createLinearGradient(0,yy-3,0,yy+3);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(260+Math.sin(t*.6+i*2)*40,yy-3,560,6)}
+  ctx.globalCompositeOperation='destination-in';ctx.globalAlpha=1;ctx.drawImage(src,0,0);ctx.globalCompositeOperation='source-over'};
+ requestAnimationFrame(draw)}}
 /* curtains */
 {const ar=$('#hero');new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.intersectionRatio>.45){setTimeout(()=>ar.classList.add('open'),250);o.disconnect()}})},{threshold:[0,.45,.7]}).observe(ar)}
 /* countdown */
-{const T=new Date('2027-01-12T21:00:00+03:00').getTime();const ar=n=>String(n).padStart(2,'0').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+{const T=new Date('2027-01-12T21:30:00+03:00').getTime();const ar=n=>String(n).padStart(2,'0').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
  const tick=()=>{let s=Math.max(0,Math.floor((T-Date.now())/1000));if(!s)$('#cap').textContent='الليلة ليلتنا، حيّاكم الله';
   $('#cd').textContent=ar(Math.floor(s/86400));s%=86400;$('#ch').textContent=ar(Math.floor(s/3600));s%=3600;$('#cm').textContent=ar(Math.floor(s/60));const cs=$('#cs');cs.textContent=ar(s%60);cs.classList.remove('tk');void cs.offsetWidth;cs.classList.add('tk')};
  tick();setInterval(tick,1000)}
