@@ -103,7 +103,7 @@ const tex=(f,srgb=true,flip=true)=>{const t=TL.load((f.startsWith('a/')?'':'../a
 const bgM=new THREE.MeshStandardMaterial({map:tex('a/stage_bg.webp'),color:0xffffff,roughness:.85,metalness:0,envMapIntensity:.15});
 bgM.dispose&&0;const bgU={t:{value:0},tx:{value:tex('a/stage_bg.webp')}};
 const bgS=new THREE.ShaderMaterial({uniforms:bgU,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:'precision highp float;varying vec2 v;uniform sampler2D tx;uniform float t;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p*=2.02;a*=.5;}return s;}void main(){vec2 q=vec2(v.x*4.,v.y*16.-t*.22);float e=.01,f0=fbm(q),fx=fbm(q+vec2(e,0.)),fy=fbm(q+vec2(0.,e));vec2 g=vec2(fx-f0,fy-f0)/e;float w=smoothstep(.62,.25,v.y);vec3 c=texture2D(tx,vec2(.5+(v.x-.5)*.52,v.y)+g*.006*(.3+w)).rgb;float caus=pow(max(0.,1.-abs(sin((f0+fbm(q*1.6-t*.08))*9.))),6.);c=mix(c,vec3(.96,.93,.88),.3)+vec3(1.,.97,.9)*caus*.07*(.4+w);gl_FragColor=vec4(c,1.);}'});
+ fragmentShader:'precision highp float;varying vec2 v;uniform sampler2D tx;uniform float t;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p*=2.02;a*=.5;}return s;}void main(){vec2 q=vec2(v.x*4.,v.y*16.-t*.22);float e=.01,f0=fbm(q),fx=fbm(q+vec2(e,0.)),fy=fbm(q+vec2(0.,e));vec2 g=vec2(fx-f0,fy-f0)/e;float w=smoothstep(.62,.25,v.y);vec3 c=texture2D(tx,vec2(.5+(v.x-.5)*.52,v.y)+g*.006*(.3+w)).rgb;float caus=pow(max(0.,1.-abs(sin((f0+fbm(q*1.6-t*.08))*9.))),6.);c=mix(c*1.12,vec3(.92,.86,.76),.35)+vec3(1.,.97,.9)*caus*.08*(.4+w);gl_FragColor=vec4(c,1.);}'});
 const bg=new THREE.Mesh(new THREE.PlaneGeometry(9,19),bgS);bg.position.z=-.5;bg.receiveShadow=true;scene.add(bg);
 
 // lights
@@ -123,7 +123,7 @@ back.receiveShadow=true;env.add(back);
 // card (the letter)
 const CW=EW*.84,CH=CW*1920/1080;
 const clip=new THREE.Plane(new THREE.Vector3(0,1,0),EH/2*.99-.1);
-const cardM=new THREE.MeshStandardMaterial({map:tex('a/card.webp'),normalMap:tex('a/card_n.webp',false),normalScale:new THREE.Vector2(1.1,1.1),roughnessMap:tex('a/card_orm.webp',false),metalnessMap:tex('a/card_orm.webp',false),roughness:.9,metalness:.8,transparent:true,alphaTest:.5,clippingPlanes:[clip],envMapIntensity:1.2});
+const cardM=new THREE.MeshStandardMaterial({map:tex('a/card.webp'),normalMap:tex('a/card_n.webp',false),normalScale:new THREE.Vector2(1.1,1.1),roughnessMap:tex('a/card_orm.webp',false),metalnessMap:tex('a/card_orm.webp',false),roughness:.9,metalness:.55,transparent:true,alphaTest:.5,clippingPlanes:[clip],envMapIntensity:.5,toneMapped:false});
 const card=new THREE.Mesh(new THREE.PlaneGeometry(CW,CH),cardM);card.castShadow=true;card.receiveShadow=true;
 card.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:cardM.map,alphaTest:.5});
 const cardStartY=EH/2-.04-CH/2;card.position.set(0,cardStartY,.006);env.add(card);
@@ -162,7 +162,7 @@ const spot=new THREE.SpotLight(0xffe6c4,3.2,12,.5,.7,1.2);spot.position.set(.6,1
 // rose petals
 const pc=document.createElement('canvas');pc.width=pc.height=128;{const g=pc.getContext('2d');const gr=g.createRadialGradient(64,90,6,64,64,70);gr.addColorStop(0,'#fffaf4');gr.addColorStop(.6,'#f7dcc8');gr.addColorStop(1,'#dcae92');g.fillStyle=gr;g.beginPath();g.moveTo(64,118);g.bezierCurveTo(8,90,10,20,50,10);g.quadraticCurveTo(64,22,78,10);g.bezierCurveTo(118,20,120,90,64,118);g.fill()}
 const PN=70,petT=new THREE.CanvasTexture(pc);petT.colorSpace=THREE.SRGBColorSpace;
-const pet=new THREE.InstancedMesh(new THREE.PlaneGeometry(.09,.09),new THREE.MeshStandardMaterial({map:petT,transparent:true,alphaTest:.3,side:THREE.DoubleSide,roughness:.6}),PN);
+const pet=new THREE.InstancedMesh(new THREE.PlaneGeometry(.09,.09),new THREE.MeshStandardMaterial({map:petT,emissive:0xffffff,emissiveMap:petT,emissiveIntensity:.55,transparent:true,alphaTest:.3,side:THREE.DoubleSide,roughness:.6}),PN);
 const pd=[];const dm=new THREE.Object3D();for(let i=0;i<PN;i++)pd.push({x:(Math.random()-.5)*3,y:2+Math.random()*4,z:Math.random()*1.6-.2,r:Math.random()*6,s:.6+Math.random()*.9,v:.25+Math.random()*.35,w:Math.random()*6});
 pet.visible=false;scene.add(pet);
 // gold burst
@@ -181,7 +181,7 @@ let W=1,H=1;
 const fitDist=(w,h)=>{const t=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));return Math.max(h/2/t,w/2/(t*cam.aspect))};
 let camZ0=5,camZ1=5;
 function resize(){W=stage.clientWidth;H=stage.clientHeight;renderer.setSize(W,H,false);comp.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();
- camZ0=fitDist(EW*1.18,EH*2.6);camZ1=fitDist(CW*1.1,CH*1.16)+.8}
+ camZ0=fitDist(EW*1.18,EH*2.6);camZ1=fitDist(CW*1.1,CH*1.32)+.8}
 addEventListener('resize',resize);resize();
 
 // interaction: tilt from pointer / device
@@ -248,23 +248,7 @@ function frame(){
 }
 let visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(stage);
 renderer.setAnimationLoop(()=>{if(visible)frame()});
-/* two gold wedding rings over the couple card */
-{const cv=document.getElementById('rings');if(cv){const rr=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});rr.setPixelRatio(Math.min(devicePixelRatio,2));rr.toneMapping=THREE.ACESFilmicToneMapping;rr.toneMappingExposure=1.45;
- const sc=new THREE.Scene();const pm2=new THREE.PMREMGenerator(rr);sc.environment=pm2.fromScene(new RoomEnvironment(),.02).texture;sc.environmentIntensity=1.2;const cam2=new THREE.PerspectiveCamera(30,1,.1,20);cam2.position.set(0,.15,4.2);
- const gm=new THREE.MeshPhysicalMaterial({color:0xffd98a,metalness:1,roughness:.12,clearcoat:.6,clearcoatRoughness:.15});
- const g2=gm.clone();g2.color.set(0xf6d9a0);
- const r1=new THREE.Mesh(new THREE.TorusGeometry(.55,.085,48,160),gm),r2=new THREE.Mesh(new THREE.TorusGeometry(.48,.07,48,160),g2);
- const dia=new THREE.Mesh(new THREE.OctahedronGeometry(.11,0),new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0,transmission:1,thickness:.3,ior:2.4,envMapIntensity:3}));
- dia.position.set(0,.55+.1,0);dia.scale.set(1,1.25,1);r1.add(dia);
- const grp=new THREE.Group();r1.position.x=-.26;r2.position.x=.26;grp.add(r1,r2);sc.add(grp);
- const kl=new THREE.DirectionalLight(0xfff2dc,3);kl.position.set(-2,3,4);sc.add(kl,new THREE.AmbientLight(0xffffff,.4));
- const sp=new THREE.PointLight(0xffffff,6,6);sc.add(sp);
- const spk=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(Array.from({length:180},()=>(Math.random()-.5)*2.6)),3)),new THREE.PointsMaterial({map:new THREE.CanvasTexture(dot),size:.06,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));sc.add(spk);
- let vis2=false;new IntersectionObserver(es=>{vis2=es[0].isIntersecting}).observe(cv);
- const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;rr.setSize(w,h,false);cam2.aspect=w/h;cam2.updateProjectionMatrix()};fit();addEventListener('resize',fit);
- const c0=new THREE.Clock();rr.setAnimationLoop(()=>{if(!vis2)return;const t=c0.getElapsedTime();
-  r1.rotation.set(1.12+Math.sin(t*.7)*.12,-.38+Math.sin(t*.55)*.45,.28);r2.rotation.set(.98+Math.cos(t*.6)*.12,.42+Math.sin(t*.55+1.2)*.45,-.32);grp.position.y=Math.sin(t*1.2)*.05;
-  sp.position.set(Math.sin(t*1.3)*2,1+Math.cos(t*.9),2);spk.rotation.y=t*.15;spk.material.opacity=.55+Math.sin(t*3)*.25;rr.render(sc,cam2)})}}
+
 </script>
 
 <style>
@@ -309,7 +293,14 @@ body.ready .card{opacity:1;transform:none}
 @keyframes fall2{to{transform:translateY(var(--h)) rotate(var(--r))}}
 @keyframes sway2{from{transform:translateX(-18px) rotateY(-40deg) rotate(-14deg)}to{transform:translateX(18px) rotateY(40deg) rotate(14deg)}}
 .dimg,.pinkcard,.cpl{position:relative}
-#rings{position:absolute;left:14px;right:14px;top:0;height:33%;width:calc(100% - 28px);pointer-events:none;z-index:2}
+#rings{position:absolute;left:14px;right:14px;top:3%;height:27%;pointer-events:none;z-index:2;display:grid;place-items:center;perspective:900px}
+#rings .rg{position:relative;width:46%;animation:rfloat 5s ease-in-out infinite;transform-style:preserve-3d;filter:drop-shadow(0 14px 14px rgba(90,60,20,.35))}
+#rings img{display:block;width:100%;height:auto;box-shadow:none!important;border-radius:0!important;background:none}
+#rings .gl{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.95) 48%,transparent 60%) -160% 0/260% 100% no-repeat;-webkit-mask:url(a/rings.webp) center/100% 100%;mask:url(a/rings.webp) center/100% 100%;mix-blend-mode:screen;animation:rglint 4.5s ease-in-out infinite}
+#rings .tw{position:absolute;width:16px;height:16px;background:radial-gradient(circle,#fff 0 12%,rgba(255,240,200,.0) 60%),conic-gradient(from 0deg,transparent 0 10%,#fff 12% 13%,transparent 15% 35%,#fff 37% 38%,transparent 40% 60%,#fff 62% 63%,transparent 65% 85%,#fff 87% 88%,transparent 90%);border-radius:50%;opacity:0;animation:tw 2.6s ease-in-out infinite}
+@keyframes rfloat{0%,100%{transform:translateY(0) rotateY(-14deg) rotateX(6deg)}50%{transform:translateY(-10px) rotateY(14deg) rotateX(-4deg)}}
+@keyframes rglint{0%,35%{background-position:-160% 0}100%{background-position:260% 0}}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
 </style>
 <div class="lakeband"><canvas class="lake" aria-hidden="true"></canvas><section class="arch shim" id="hero" aria-label="زياد وسيدرا"><div class="pic"><img src="a/names.webp" width="1080" height="1020" alt="زياد وسيدرا، ١٢ يناير ٢٠٢٧"><canvas id="water" width="1080" height="1020" aria-hidden="true"></canvas></div><div class="cur l"></div><div class="cur r"></div></section></div>
 
@@ -336,7 +327,7 @@ body.ready .card{opacity:1;transform:none}
 </style>
 <section class="dimg" aria-label="موعدنا"><div class="fl" data-n="12"></div><img src="a/details.webp" width="1080" height="1917" alt="موعدنا: يوم الثلاثاء ١٢ يناير ٢٠٢٧م الموافق ٤ شعبان ١٤٤٨هـ، الساعة التاسعة مساءً، قاعة القصر بالمدينة المنورة. الدعوة شخصية، يُمنع اصطحاب الأطفال، يُمنع التصوير"></section>
 <style>
-.archcard{position:relative;width:min(100% - 28px,560px);margin:56px auto 0;aspect-ratio:1080/1140;background:url(a/archtop.webp) center/cover;border-radius:16px;box-shadow:0 26px 60px rgba(90,60,30,.28);display:grid;justify-items:center;align-content:start;padding:29% 22% 0;text-align:center}
+.archcard{--w:min(100vw - 28px,560px);position:relative;width:var(--w);margin:56px auto 0;aspect-ratio:1080/1140;background:url(a/archtop.webp) center/cover;border-radius:16px;box-shadow:0 26px 60px rgba(90,60,30,.28);display:grid;justify-items:center;align-content:start;padding:calc(var(--w) * .29) calc(var(--w) * .2) 0;text-align:center}
 .archcard h2{margin:0;font:400 clamp(30px,8vw,42px)/1.2 "Aref Ruqaa",serif;background:linear-gradient(180deg,#a07a3a,#6a4615);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,250,240,.8))}
 .archcard .count{gap:clamp(4px,1.6vw,10px);margin-top:12px;width:100%}
 .archcard .count div{flex:1;padding:8px 0 4px;border-radius:30px 30px 6px 6px;background:rgba(255,251,244,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1px solid rgba(184,149,92,.55)}
@@ -403,7 +394,7 @@ footer small{display:block;color:#7d5d4a;font-size:16px;margin-top:8px}
   </form>
   <p id="done" role="status">شكراً لكم. إن لم يُفتح واتساب، تواصلوا على 0503335559</p>
 </section>
-<section class="cpl" aria-label="بارك الله لهما"><canvas id="rings" aria-hidden="true"></canvas><img src="a/couple.webp" width="1080" height="1848" alt="بارك الله لهما وبارك عليهما وجمع بينهما في خير، زياد وسيدرا ١٢ ٠١ ٢٠٢٧"></section>
+<section class="cpl" aria-label="بارك الله لهما"><div id="rings" aria-hidden="true"><div class="rg"><img src="a/rings.webp" alt=""><i class="gl"></i></div><b class="tw" style="left:22%;top:30%"></b><b class="tw" style="left:70%;top:22%;animation-delay:.9s"></b><b class="tw" style="left:52%;top:70%;animation-delay:1.7s"></b></div><img src="a/couple.webp" width="1080" height="1848" alt="بارك الله لهما وبارك عليهما وجمع بينهما في خير، زياد وسيدرا ١٢ ٠١ ٢٠٢٧"></section>
 <footer><p>بارك الله لهما وبارك عليهما<br>وجمع بينهما في خير</p><small>بانتظار تشريفكم</small></footer>
 </main>
 
@@ -463,12 +454,11 @@ const $=s=>document.querySelector(s);
    vec2 c1=vec2(.355,.665),c2=vec2(.64,.665);float d1=distance(v*vec2(1.,.94),c1*vec2(1.,.94)),d2=distance(v*vec2(1.,.94),c2*vec2(1.,.94));
    float ring=sin(d1*170.-t*3.2)*exp(-d1*11.)+sin(d2*170.-t*3.2+1.7)*exp(-d2*11.);
    vec2 off=grad*.0035*(.3+depth)+vec2(0.,ring*.0022);
-   vec2 bob=vec2(0.,sin(t*1.1)*.0016*sw);
-   vec2 uv=v+off*w-bob;
+   vec2 uv=v+off*w;
    vec3 col=texture2D(img,uv).rgb;
    float spec=pow(max(0.,dot(normalize(vec3(-grad*.9,1.)),normalize(vec3(.2,-.6,1.)))),60.)*w*(.25+depth*.5);
    col+=vec3(1.,.97,.9)*spec*.55+vec3(1.)*max(ring,0.)*.04*w;
-   float a=max(w,sw);gl_FragColor=vec4(col,a);}`;
+   gl_FragColor=vec4(col,w);}`;
   const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
   const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
