@@ -396,7 +396,7 @@ body.ready .card{opacity:1;transform:none}
   </form>
   <p id="done" role="status">شكراً لكم. إن لم يُفتح واتساب، تواصلوا على 0503335559</p>
 </div></section>
-<section class="cpl" aria-label="بارك الله لهما"><div id="rings" aria-hidden="true"><div class="rg"><img src="a/rings.webp" alt=""><i class="gl"></i></div><b class="tw" style="left:22%;top:30%"></b><b class="tw" style="left:70%;top:22%;animation-delay:.9s"></b><b class="tw" style="left:52%;top:70%;animation-delay:1.7s"></b></div><img src="a/couple.webp" width="1080" height="1848" alt="بارك الله لهما وبارك عليهما وجمع بينهما في خير، زياد وسيدرا ١٢ ٠١ ٢٠٢٧"></section>
+
 <section class="archcard" aria-labelledby="h-date"><i class="glow g1"></i><i class="glow g2"></i><div class="motes" aria-hidden="true"></div><div class="top">
   <h2 id="h-date">على ليلة العمر</h2>
   <div class="count"><div><b id="cd">–</b><small>يوم</small></div><div><b id="ch">–</b><small>ساعة</small></div><div><b id="cm">–</b><small>دقيقة</small></div><div><b id="cs">–</b><small>ثانية</small></div></div>
@@ -505,11 +505,11 @@ const $=s=>document.querySelector(s);
    vec2 c1=vec2(.355,.822),c2=vec2(.64,.822),k=vec2(1.,1.778);float d1=distance(v*k,c1*k),d2=distance(v*k,c2*k);
    float ring=sin(d1*170.-t*3.2)*exp(-d1*11.)+sin(d2*170.-t*3.2+1.7)*exp(-d2*11.);
    vec2 off=grad*.0035*(.3+depth)+vec2(0.,ring*.0022);
-   vec2 uv=v+off*w;
+   float w2=texture2D(msk,v+off).r;vec2 uv=v+off*w*w2*w2;
    vec3 col=texture2D(img,uv).rgb;
    float spec=pow(max(0.,dot(normalize(vec3(-grad*.9,1.)),normalize(vec3(.2,-.6,1.)))),60.)*w*(.25+depth*.5);
    col+=vec3(1.,.97,.9)*spec*.55+vec3(1.)*max(ring,0.)*.04*w;
-   gl_FragColor=vec4(col,w);}`;
+   gl_FragColor=vec4(col,1.);}`;
   const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
   const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
