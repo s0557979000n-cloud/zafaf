@@ -531,7 +531,7 @@ const $=s=>document.querySelector(s);
 {const ar=$('#hero');new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.intersectionRatio>.45){setTimeout(()=>ar.classList.add('open'),250);o.disconnect()}})},{threshold:[0,.45,.7]}).observe(ar)}
 /* countdown */
 {const T=new Date('2027-01-12T21:30:00+03:00').getTime();const ar=n=>String(n).padStart(2,'0').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
- const tick=()=>{let s=Math.max(0,Math.floor((T-Date.now())/1000));if(!s)$('#cap').textContent='الليلة ليلتنا، حيّاكم الله';
+ const tick=()=>{let s=Math.max(0,Math.floor((T-Date.now())/1000));if(!s)($('#cap')||{}).textContent='الليلة ليلتنا، حيّاكم الله';
   $('#cd').textContent=ar(Math.floor(s/86400));s%=86400;$('#ch').textContent=ar(Math.floor(s/3600));s%=3600;$('#cm').textContent=ar(Math.floor(s/60));const cs=$('#cs');cs.textContent=ar(s%60);cs.classList.remove('tk');void cs.offsetWidth;cs.classList.add('tk')};
  tick();setInterval(tick,1000)}
 
