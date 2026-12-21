@@ -542,7 +542,7 @@ const $=s=>document.querySelector(s);
   const cv=$('#qr'),ctx=cv.getContext('2d'),wrap=cv.parentNode,ring=$('#ringp'),clk=$('#pclock');let last=-1;
   qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
   const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-  const draw=async slot=>{const q=qrcode(0,'M');q.addData(await ZPass.payload(G,slot),'Byte');q.make();const n=q.getModuleCount(),px=cv.width/(n+2);
+  const draw=async slot=>{const q=qrcode(0,'L');q.addData(ZPass.wrap(await ZPass.payload(G,slot)),'Byte');q.make();const n=q.getModuleCount(),px=cv.width/(n+2);
    ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle='#2a1a0c';
    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))ctx.fillRect(Math.floor((c+1)*px),Math.floor((r+1)*px),Math.ceil(px),Math.ceil(px));
    wrap.classList.remove('flip');void wrap.offsetWidth;wrap.classList.add('flip')};

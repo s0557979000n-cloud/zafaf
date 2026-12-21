@@ -6,6 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#2b2418">
 <title>بوابة الحفل · زفاف زياد وسيدرا</title>
+<link rel="manifest" href="door.webmanifest">
+<link rel="apple-touch-icon" href="a/door-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="بوابة الحفل">
 <style>
 @font-face{font-family:Amiri;src:url(../fonts/Amiri-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Amiri;src:url(../fonts/Amiri-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -34,6 +38,16 @@ input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,
 .err{color:var(--bad);font-size:15px;min-height:1.2em;margin:6px 0 0}
 .link{direction:ltr;text-align:left;font:13px/1.4 ui-monospace,monospace;background:#f3ede2;border-radius:8px;padding:10px;word-break:break-all;margin-top:10px;color:#4a3a28}
 [hidden]{display:none!important}
+.tag.stop{background:#f8e5e7;color:var(--bad)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 10px}
+.seg button{font:700 15px/1.2 Amiri,serif;padding:9px 4px;border-radius:10px;border:1px solid #e2d4b8;background:#fff;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed=true]{background:#3a3020;color:#f3d792;border-color:#3a3020}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px}
+.stat3 div{border-radius:12px;padding:10px 4px}
+.stat3 b{display:block;font:700 34px/1 Amiri,serif}.stat3 small{font-size:14px}
+.s-in{background:#e5f3ea;color:var(--ok)}.s-wait{background:#f3ede2;color:#6a4615}.s-stop{background:#f8e5e7;color:var(--bad)}
+.inst{display:flex;gap:12px;align-items:center}.inst img{width:52px;height:52px;border-radius:12px;flex:none}
+.inst p{margin:0;font-size:15px;color:var(--soft)}
 .list{list-style:none;padding:0;margin:8px 0 0}
 .list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid #efe5d3}
 .list li b{font-size:18px}.list li small{color:var(--soft);font-size:14px;white-space:nowrap}
@@ -78,7 +92,10 @@ input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,
   </section>
 
   <!-- make invitation -->
+  <section class="card" id="guestnote" hidden><h2>بطاقة دخول</h2><p class="hint" style="margin-top:0;font-size:17px">هذا الباركود يُمسح عند باب القاعة من جوال المنظّم. حيّاكم الله.</p></section>
   <section id="v-make" hidden>
+    <div class="card" id="inst"><div class="inst"><img src="a/door-192.png" alt=""><div><h2 style="margin:0">ثبّت البوابة كتطبيق</h2><p id="insttxt">تفتح من الشاشة الرئيسية مثل أي تطبيق، وتشتغل حتى لو ضعفت الشبكة في القاعة.</p></div></div>
+      <button class="btn gold" id="instbtn" hidden>تثبيت التطبيق</button></div>
     <div class="card">
       <h2>دعوة شخصية بباركود</h2>
       <label for="gn">اسم الضيف</label><input id="gn" placeholder="مثال: أبو محمد عبدالله">
@@ -110,14 +127,16 @@ input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,
   <!-- attendance -->
   <section id="v-list" hidden>
     <div class="card">
-      <h2>سجل الحضور</h2>
+      <h2>قائمة الضيوف</h2>
+      <div class="stat3"><div class="s-in"><b id="nIn">٠</b><small>دخلوا</small></div><div class="s-wait"><b id="nWait">٠</b><small>مسموح، لم يدخلوا</small></div><div class="s-stop"><b id="nStop">٠</b><small>غير مسموح</small></div></div>
+      <div class="seg" id="lseg" style="margin-top:12px"><button aria-pressed="true" data-f="in">دخلوا</button><button aria-pressed="false" data-f="wait">لم يدخلوا</button><button aria-pressed="false" data-f="stop">غير مسموح</button></div>
       <input id="lsearch" placeholder="بحث بالاسم">
       <ul class="list" id="llist"></ul>
       <div class="row" style="margin-top:12px"><button class="btn" id="csv">تنزيل السجل (Excel)</button></div>
     </div>
     <div class="card">
-      <h2>تسجيل يدوي</h2>
-      <p class="hint" style="margin-top:0">إذا انطفأ جوال الضيف: ابحث عن اسمه في «الدعوات المُرسلة» واضغط «تسجيل دخول».</p>
+      <h2>المسح بكاميرا الجوال</h2>
+      <p class="hint" style="margin-top:0">تقدر تمسح باركود الضيف من تبويب «مسح الدخول»، أو بكاميرا الجوال العادية أو أي تطبيق باركود: يفتح الرابط هنا ويطلع لك مباشرة «مسموح» أو «غير مسموح». افتحه بنفس المتصفح اللي حفظت فيه الرمز السري.</p>
     </div>
     <button class="btn" id="reset" style="color:var(--bad);border-color:var(--bad)">مسح سجل الحضور من هذا الجوال</button>
   </section>
@@ -133,12 +152,13 @@ const $=s=>document.querySelector(s);
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let KEY=LS.get('zk',null);
-const guests=()=>LS.get('zg',[]),ins=()=>LS.get('zc',{});
+const guests=()=>LS.get('zg',[]),ins=()=>LS.get('zc',{}),blocked=()=>LS.get('zb',{});let lf='in';
 const tm=t=>new Date(t).toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'});
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 async function fingerprint(){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(KEY));return [...new Uint8Array(h)].slice(0,3).map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase()}
-function boot(){if(!KEY){$('#setup').hidden=false;return}$('#setup').hidden=true;$('#tabs').hidden=false;show('make');fingerprint().then(f=>$('#fp').textContent=f);renderAll()}
+function boot(){const hc=location.hash.startsWith('#c=');
+  if(!KEY){if(hc){$('#guestnote').hidden=false;return}$('#setup').hidden=false;return}$('#setup').hidden=true;$('#tabs').hidden=false;show(hc?'scan':'make');if(hc)fromHash();fingerprint().then(f=>$('#fp').textContent=f);renderAll()}
 $('#psave').onclick=async()=>{const a=$('#p1').value,b=$('#p2').value;
   if(a.trim().length<8){$('#perr').textContent='الرمز قصير، اكتب ٨ حروف أو أرقام على الأقل.';return}
   if(a!==b){$('#perr').textContent='الرمزان غير متطابقين.';return}
@@ -162,18 +182,26 @@ $('#gcopy').onclick=async e=>{try{await navigator.clipboard.writeText(e.target.d
 $('#gsearch').oninput=renderAll;$('#lsearch').oninput=renderAll;
 
 function checkIn(id,name,manual){const c=ins();if(c[id])return c[id];c[id]={name,t:Date.now(),manual:!!manual};LS.set('zc',c);return null}
-function renderAll(){if(!KEY)return;const G=guests(),C=ins(),q=$('#gsearch').value.trim();
+function renderAll(){if(!KEY)return;const G=guests(),C=ins(),B=blocked(),q=$('#gsearch').value.trim();
   $('#gcount').textContent='('+ar(G.length)+')';
   $('#glist').innerHTML=G.filter(g=>!q||g.name.includes(q)).slice(0,300).map(g=>{const c=C[g.id];
     return '<li><div><b>'+esc(g.name)+'</b><br><small>'+(c?'دخل '+tm(c.t):'لم يدخل')+'</small></div><div class="row" style="flex:none;gap:6px">'+
-    '<a class="btn sm" target="_blank" rel="noopener" href="'+waHref(g.phone,waText(g.name,linkFor(g.tok)))+'">واتساب</a>'+(c?'<span class="tag">حضر ✓</span>':'<button class="btn sm" data-in="'+g.id+'">تسجيل دخول</button>')+'</div></li>'}).join('')||'<li><small>لا توجد دعوات بعد</small></li>';
+    '<a class="btn sm" target="_blank" rel="noopener" href="'+waHref(g.phone,waText(g.name,linkFor(g.tok)))+'">واتساب</a>'+(c?'<span class="tag">حضر ✓</span>':B[g.id]?'<button class="btn sm" data-ok="'+g.id+'" style="color:var(--bad);border-color:var(--bad)">غير مسموح · سماح</button>':'<button class="btn sm" data-in="'+g.id+'">دخول</button><button class="btn sm" data-stop="'+g.id+'">إيقاف</button>')+'</div></li>'}).join('')||'<li><small>لا توجد دعوات بعد</small></li>';
   const L=Object.entries(C).sort((a,b)=>b[1].t-a[1].t),lq=$('#lsearch').value.trim();
-  $('#llist').innerHTML=L.filter(([,v])=>!lq||v.name.includes(lq)).map(([,v])=>'<li><b>'+esc(v.name)+'</b><small>'+tm(v.t)+(v.manual?' · يدوي':'')+'</small></li>').join('')||'<li><small>لم يدخل أحد بعد</small></li>';
+  const wait=G.filter(g=>!C[g.id]&&!B[g.id]),stop=G.filter(g=>!C[g.id]&&B[g.id]);
+  $('#nIn').textContent=ar(L.length);$('#nWait').textContent=ar(wait.length);$('#nStop').textContent=ar(stop.length);
+  let rows;if(lf==='in')rows=L.filter(([,v])=>!lq||v.name.includes(lq)).map(([,v])=>'<li><b>'+esc(v.name)+'</b><span class="tag">دخل '+tm(v.t)+(v.manual?' · يدوي':'')+'</span></li>');
+  else rows=(lf==='wait'?wait:stop).filter(g=>!lq||g.name.includes(lq)).map(g=>'<li><b>'+esc(g.name)+'</b>'+(lf==='wait'?'<span class="tag no">مسموح</span>':'<span class="tag stop">غير مسموح</span>')+'</li>');
+  $('#llist').innerHTML=rows.join('')||'<li><small>لا يوجد أحد هنا</small></li>';
   $('#sIn').textContent=ar(L.length);$('#sAll').textContent=ar(G.length)}
-$('#glist').onclick=e=>{const b=e.target.closest('[data-in]');if(!b)return;const g=guests().find(x=>x.id===b.dataset.in);if(g&&confirm('تسجيل دخول '+g.name+' يدوياً؟')){checkIn(g.id,g.name,true);renderAll()}};
+$('#glist').onclick=e=>{const b=e.target.closest('[data-in],[data-stop],[data-ok]');if(!b)return;const id=b.dataset.in||b.dataset.stop||b.dataset.ok,g=guests().find(x=>x.id===id);if(!g)return;
+  if(b.dataset.in&&confirm('تسجيل دخول '+g.name+' يدوياً؟'))checkIn(g.id,g.name,true);
+  if(b.dataset.stop&&confirm('إيقاف دخول '+g.name+'؟ إذا مُسح باركوده يطلع «غير مسموح».')){const B=blocked();B[id]=1;LS.set('zb',B)}
+  if(b.dataset.ok){const B=blocked();delete B[id];LS.set('zb',B)}renderAll()};
+$('#lseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;lf=b.dataset.f;document.querySelectorAll('#lseg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderAll()};
 $('#csv').onclick=()=>{const C=ins(),G=guests();const rows=[['الاسم','وقت الدخول','الطريقة']];
   Object.values(C).sort((a,b)=>a.t-b.t).forEach(v=>rows.push([v.name,new Date(v.t).toLocaleString('ar-SA'),v.manual?'يدوي':'باركود']));
-  rows.push([]);rows.push(['لم يحضروا']);G.filter(g=>!C[g.id]).forEach(g=>rows.push([g.name]));
+  const B=blocked();rows.push([]);rows.push(['مسموح ولم يحضروا']);G.filter(g=>!C[g.id]&&!B[g.id]).forEach(g=>rows.push([g.name]));rows.push([]);rows.push(['غير مسموح']);G.filter(g=>!C[g.id]&&B[g.id]).forEach(g=>rows.push([g.name]));
   const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='حضور-زفاف-زياد-وسيدرا.csv';a.click()};
 $('#reset').onclick=()=>{if(confirm('سيُمسح سجل الحضور من هذا الجوال فقط ولا يمكن استرجاعه. متأكد؟')){LS.set('zc',{});renderAll()}};
@@ -198,17 +226,27 @@ function beep(ok){try{const a=new (window.AudioContext||window.webkitAudioContex
 function result(cls,ic,title,sub,extra){const r=$('#res');r.className='res '+cls;r.innerHTML='<div><div class="ic">'+ic+'</div><h3>'+title+'</h3><p>'+sub+'</p>'+(extra||'')+'<button class="btn ghost" id="rclose">التالي</button></div>';r.hidden=false;
   const close=()=>{r.hidden=true;busy=false;setTimeout(()=>lastTxt='',2500)};$('#rclose').onclick=close;
   if(cls==='ok')setTimeout(()=>{if(!r.hidden)close()},2600);return r}
-async function handle(txt){const v=await ZPass.verify(KEY,txt);
+async function handle(txt){const v=await ZPass.verify(KEY,ZPass.unwrap(txt));
+  if(v.ok&&blocked()[v.id]){beep(false);result('bad','⛔','غير مسموح بالدخول',esc(v.name)+'<br>هذه الدعوة موقوفة من قائمة الضيوف.');return}
   if(v.ok){const prev=checkIn(v.id,v.name,false);renderAll();
-    if(prev){beep(false);result('bad','⛔','دخل مسبقاً',esc(v.name)+'<br>سُجّل دخوله الساعة '+tm(prev.t))}
-    else{beep(true);result('ok','✓','أهلاً وسهلاً',esc(v.name))}return}
+    if(prev){beep(false);result('bad','⛔','غير مسموح · دخل مسبقاً',esc(v.name)+'<br>سُجّل دخوله الساعة '+tm(prev.t))}
+    else{beep(true);result('ok','✓','مسموح بالدخول',esc(v.name)+'<br>أهلاً وسهلاً')}return}
   beep(false);
   if(v.reason==='stale'){const prev=ins()[v.id];
     const r=result('warn','⚠','باركود قديم',esc(v.name)+'<br>يبدو أنها صورة شاشة. اطلب من الضيف فتح الرابط وإبراز الباركود المتحرك.'+(prev?'<br>وهذا الضيف دخل مسبقاً الساعة '+tm(prev.t):''),
-      prev?'':'<button class="btn gold" id="rman">السماح بالدخول يدوياً</button>');
+      prev||blocked()[v.id]?'':'<button class="btn gold" id="rman">السماح بالدخول يدوياً</button>');
     const m=r.querySelector('#rman');if(m)m.onclick=()=>{checkIn(v.id,v.name,true);renderAll();result('ok','✓','أهلاً وسهلاً',esc(v.name)+' · يدوي')};return}
-  if(v.reason==='forged'){result('bad','✗','باركود غير صالح','هذا الباركود غير موقّع برمز الحفل.<br>إذا كان الضيف مدعواً، تأكد أن بصمة الرمز في هذا الجوال مطابقة لجوال إنشاء الدعوات.');return}
+  if(v.reason==='forged'){result('bad','✗','غير مسموح · باركود غير صالح','هذا الباركود غير موقّع برمز الحفل.<br>إذا كان الضيف مدعواً، تأكد أن بصمة الرمز في هذا الجوال مطابقة لجوال إنشاء الدعوات.');return}
   result('bad','✗','ليس باركود الحفل','هذا الباركود لا يخص دعوة الزفاف.')}
+/* opened from the phone camera: door.html#c=... */
+function fromHash(){if(!location.hash.startsWith('#c='))return;const t=location.href;history.replaceState(null,'',location.pathname);busy=true;handle(t)}
+addEventListener('hashchange',()=>{if(KEY)fromHash()});
+/* install as an app */
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#instbtn').hidden=false});
+$('#instbtn').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('#instbtn').hidden=true};
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#inst').hidden=true;
+else if(/iPhone|iPad/.test(navigator.userAgent))$('#insttxt').textContent='في الآيفون: اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية».';
+if('serviceWorker' in navigator)navigator.serviceWorker.register('door-sw.js').catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam()});
 boot();
 })();

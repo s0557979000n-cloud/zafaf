@@ -35,5 +35,14 @@
     if (age > 2) return { ok: false, reason: 'stale', id, name, age };
     return { ok: true, id, name };
   }
-  W.ZPass = { SLOT, deriveKey, makeToken, readToken, slotNow, payload, verify, clean };
+  /* the QR holds a link to the organiser page, so any phone camera or QR app opens it */
+  const DOOR = 'https://s0557979000n-cloud.github.io/zafaf/v3/door.html';
+  const wrap = (p) => DOOR + '#c=' + b64u(enc.encode(p));
+  function unwrap(text) {
+    text = String(text || '').trim();
+    const i = text.indexOf('#c=');
+    if (i >= 0) { try { return dec.decode(unb64u(decodeURIComponent(text.slice(i + 3)))); } catch (e) { return ''; } }
+    return text;
+  }
+  W.ZPass = { SLOT, deriveKey, makeToken, readToken, slotNow, payload, verify, clean, wrap, unwrap, DOOR };
 })(window);
