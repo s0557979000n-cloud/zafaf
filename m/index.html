@@ -34,15 +34,17 @@ main{position:relative;z-index:1}
 .shine{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(a/foil.webp) center/100% 100%;mask:url(a/foil.webp) center/100% 100%;-webkit-mask-mode:luminance;mask-mode:luminance;background:linear-gradient(105deg,transparent 35%,rgba(255,246,214,.95) 48%,rgba(255,255,255,1) 50%,rgba(255,246,214,.95) 52%,transparent 65%) no-repeat;background-size:300% 100%;background-position:120% 0;mix-blend-mode:screen;opacity:0}
 .open .shine{opacity:1;animation:shine 5.5s ease-in-out 2.4s infinite}
 @keyframes shine{0%{background-position:120% 0}55%,100%{background-position:-20% 0}}
-.door{position:absolute;top:0;bottom:0;width:50.5%;background:center/cover no-repeat;transition:transform 2.4s cubic-bezier(.7,0,.2,1),filter 2.4s;z-index:3;box-shadow:inset 0 0 80px rgba(0,0,0,.6)}
-.door.l{left:0;background-image:url(a/door_l.webp);transform-origin:0 50%}
-.door.r{right:0;background-image:url(a/door_r.webp);transform-origin:100% 50%}
-.open .door.l{transform:rotateY(-108deg);filter:brightness(.4)}
-.open .door.r{transform:rotateY(108deg);filter:brightness(.4)}
-.seal{position:absolute;z-index:4;width:min(46vw,210px);aspect-ratio:1;border:0;padding:0;background:url(a/seal.webp) center/contain no-repeat;cursor:pointer;filter:drop-shadow(0 10px 24px rgba(0,0,0,.7)) drop-shadow(0 0 18px rgba(232,190,110,.35));animation:pulse 2.6s ease-in-out infinite;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .9s}
-.seal:focus-visible{outline:2px solid #f3d184;outline-offset:8px;border-radius:50%}
-@keyframes pulse{50%{transform:scale(1.05);filter:drop-shadow(0 10px 24px rgba(0,0,0,.7)) drop-shadow(0 0 34px rgba(232,190,110,.7))}}
-.open .seal{animation:none;transform:scale(1.6) rotate(25deg);opacity:0;pointer-events:none}
+.bisht{position:absolute;top:0;bottom:0;width:52%;z-index:3;background:center/cover no-repeat;transition:transform 2.6s cubic-bezier(.75,0,.2,1),filter 2.6s;will-change:transform}
+.bisht.l{left:0;background-image:url(a/bisht_l.webp);transform-origin:0 50%;box-shadow:14px 0 30px rgba(0,0,0,.55)}
+.bisht.r{right:0;background-image:url(a/bisht_r.webp);transform-origin:100% 50%;box-shadow:-14px 0 30px rgba(0,0,0,.55)}
+.open .bisht.l{transform:translateX(-78%) scaleX(.55) skewY(-2deg);filter:brightness(.55)}
+.open .bisht.r{transform:translateX(78%) scaleX(.55) skewY(2deg);filter:brightness(.55)}
+.title{position:absolute;z-index:4;top:30%;text-align:center;pointer-events:none;transition:opacity .8s,transform 1.2s}
+.title b{display:block;font:400 clamp(80px,24vw,130px)/1 "Aref Ruqaa",serif;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #000) drop-shadow(0 4px 10px rgba(0,0,0,.9))}
+.title span{display:block;margin-top:10px;color:#e9d7ad;font-size:18px;text-shadow:0 2px 6px #000}
+.open .title{opacity:0;transform:scale(1.15)}
+#opener{position:absolute;inset:0;z-index:5;border:0;background:none;cursor:pointer}
+.open #opener{display:none}
 .tap{position:absolute;z-index:4;bottom:max(6svh,env(safe-area-inset-bottom) + 20px);font-size:17px;color:#e9d7ad;letter-spacing:.3px;padding:8px 20px;border:1px solid var(--line);border-radius:999px;background:rgba(14,13,13,.6);transition:opacity .6s}
 .open .tap{opacity:0}
 .down{position:absolute;bottom:max(1.5svh,env(safe-area-inset-bottom));z-index:2;color:#d9b469;opacity:0;transition:opacity 1s 3s;animation:bob 2s ease-in-out infinite}
@@ -101,11 +103,12 @@ body.ready #music{opacity:1;pointer-events:auto}
 <canvas id="dust" aria-hidden="true"></canvas>
 <main>
  <section id="intro" aria-label="الدعوة">
-  <p class="sr">يتشرف الدكتور زياد بن أسامة النعمان بدعوتكم لحضور حفل زفافه، وذلك بمشيئة الله تعالى يوم الثلاثاء ١٢ يناير ٢٠٢٧م الموافق ٤ شعبان ١٤٤٨هـ، الساعة التاسعة والنصف مساءً، في قاعة القصر بالمدينة المنورة. يُمنع اصطحاب الأطفال، يُمنع التصوير، الدعوة شخصية.</p>
+  <p class="sr">بكل التقدير والاحترام يسرني ويشرفني دعوتكم لحضور حفل زواجي، الداعي الدكتور زياد بن أسامة النعمان، وذلك بمشيئة الله تعالى يوم الثلاثاء ١٢ يناير ٢٠٢٧م الموافق ٤ شعبان ١٤٤٨هـ، الساعة التاسعة والنصف مساءً، في قاعة القصر بالمدينة المنورة.</p>
   <div class="cardwrap"><img src="a/card.webp" width="1080" height="1920" alt=""><i class="shine"></i></div>
-  <i class="door l" aria-hidden="true"></i><i class="door r" aria-hidden="true"></i>
-  <button class="seal" id="seal" aria-label="افتح الدعوة"></button>
-  <span class="tap" aria-hidden="true">اضغط على الختم لفتح الدعوة</span>
+  <i class="bisht l" aria-hidden="true"></i><i class="bisht r" aria-hidden="true"></i>
+  <div class="title" aria-hidden="true"><b>دعوة</b><span>د. زياد بن أسامة النعمان</span></div>
+  <button id="opener" aria-label="افتح الدعوة"></button>
+  <span class="tap" aria-hidden="true">اضغط لفتح الدعوة</span>
   <svg class="down" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
  </section>
 
@@ -140,14 +143,6 @@ body.ready #music{opacity:1;pointer-events:auto}
   </form>
  </div></section>
 
- <section class="s rv" aria-labelledby="h-n"><div class="panel">
-  <h2 id="h-n">تنبيهات</h2>
-  <div class="notes">
-   <div><svg viewBox="0 0 64 64" fill="none" stroke="#e0b45c" stroke-width="2.4"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="20" r="5" fill="#ece2cc" stroke="none"/><path d="M26 28h12l3 15H23z" fill="#ece2cc" stroke="none"/><path d="M28 43v9M36 43v9M26 30l-6 8M38 30l6 8" stroke="#ece2cc" stroke-width="3"/><path d="M12 12l40 40"/></svg>يُمنع اصطحاب الأطفال</div>
-   <div><svg viewBox="0 0 64 64" fill="none" stroke="#e0b45c" stroke-width="2.4"><circle cx="32" cy="32" r="28"/><rect x="16" y="23" width="32" height="22" rx="3" fill="#ece2cc" stroke="none"/><rect x="26" y="18" width="12" height="6" fill="#ece2cc" stroke="none"/><circle cx="32" cy="34" r="6.5" fill="#0e0d0d" stroke="none"/><circle cx="32" cy="34" r="3.5" fill="#ece2cc" stroke="none"/><path d="M12 12l40 40"/></svg>يُمنع التصوير</div>
-   <div><svg viewBox="0 0 64 64" fill="none" stroke="#e0b45c" stroke-width="2.4"><circle cx="32" cy="32" r="28"/><rect x="15" y="20" width="34" height="24" rx="2" stroke="#ece2cc" stroke-width="2.6"/><path d="M16 21l16 12 16-12" stroke="#ece2cc" stroke-width="2.6"/><circle cx="44" cy="42" r="8" fill="#0e0d0d" stroke="none"/><circle cx="44" cy="39.5" r="3" fill="#ece2cc" stroke="none"/><path d="M38.5 47a5.5 4 0 0111 0z" fill="#ece2cc" stroke="none"/></svg>الدعوة شخصية</div>
-  </div>
- </div></section>
 </main>
 <footer class="rv"><p>بارك الله لهما وبارك عليهما<br>وجمع بينهما في خير</p><small>بانتظار تشريفكم</small></footer>
 <button id="music" aria-label="تشغيل الموسيقى أو إيقافها"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="18" r="2.8"/><circle cx="17.5" cy="16" r="2.8"/></svg></button>
@@ -170,11 +165,11 @@ const draw=t=>{cx.clearRect(0,0,innerWidth,innerHeight);
 const au=$('#au'),mb=$('#music');
 const play=()=>{au.play().then(()=>mb.classList.add('on')).catch(()=>{})};
 mb.onclick=()=>{if(au.paused)play();else{au.pause();mb.classList.remove('on')}};
-const open=()=>{const r=$('#seal').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+const open=()=>{const x=innerWidth/2,y=innerHeight*.4;
  for(let i=0;i<90;i++){const a=Math.random()*6.3,s=1+Math.random()*5;burst.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1.5,r:1+Math.random()*2.4,l:1})}
  $('#intro').classList.add('open');play();navigator.vibrate?.(30);
  setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('ready')},2200)};
-$('#seal').addEventListener('click',open,{once:true});
+$('#opener').addEventListener('click',open,{once:true});
 /* reveal on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
