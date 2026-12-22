@@ -69,6 +69,16 @@ h2{margin:0;font:400 clamp(34px,9vw,46px)/1.25 "Aref Ruqaa",serif;background:var
 .btn.gold{color:#1d1408;border:0;background:linear-gradient(180deg,#f6dc98,#c99744 55%,#e9c57a);box-shadow:0 8px 20px rgba(200,150,70,.25)}
 .btn svg{width:20px;height:20px;flex:none}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,.opt input:focus-visible+span{outline:2px solid #f3d184;outline-offset:3px}
+.c2{--w:min(100vw - 28px,560px);position:relative;width:var(--w);margin:64px auto 0;border-radius:16px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(214,172,96,.3)}
+.c2>img{display:block;width:100%;height:auto}
+.shine2{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(a/foil2.webp) center/100% 100%;mask:url(a/foil2.webp) center/100% 100%;-webkit-mask-mode:luminance;mask-mode:luminance;background:linear-gradient(105deg,transparent 35%,#fff6d6 49%,#fff 50%,#fff6d6 51%,transparent 65%) no-repeat;background-size:300% 100%;animation:shine 5s ease-in-out 1s infinite;mix-blend-mode:screen}
+.c2 .ov{position:absolute;left:3%;right:45%;top:18%;text-align:center}
+.c2 .count{margin:0;gap:calc(var(--w) * .012)}
+.c2 .count div{padding:calc(var(--w) * .014) 0 calc(var(--w) * .006);background:rgba(250,248,244,.78);border-color:rgba(184,140,70,.6);border-radius:30px 30px 6px 6px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.c2 .count b{font-size:calc(var(--w) * .052);background:linear-gradient(180deg,#b88a3e,#6e4512);-webkit-background-clip:text;background-clip:text}
+.c2 .count small{font-size:calc(var(--w) * .022);color:#5a4a38}
+.c2 .v1{margin:calc(var(--w) * .03) 0 0;font:700 calc(var(--w) * .07)/1.15 "Aref Ruqaa",serif;background:linear-gradient(180deg,#c99a48,#6e4512);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px rgba(255,255,255,.7))}
+.c2 .v2{margin:0;color:#3a3028;font-size:calc(var(--w) * .03);font-weight:700}
 /* rsvp */
 form{text-align:right;margin-top:14px}
 label.f{display:block;margin:14px 0 6px;font-size:16px;color:#e8dcc0}
@@ -112,17 +122,15 @@ body.ready #music{opacity:1;pointer-events:auto}
   <svg class="down" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
  </section>
 
- <section class="s rv" aria-labelledby="h-c"><div class="panel">
-  <h2 id="h-c">على ليلة العمر</h2>
-  <p class="sub">الثلاثاء ١٢ يناير ٢٠٢٧م · ٤ شعبان ١٤٤٨هـ</p>
-  <div class="count" role="timer" aria-live="off"><div><b id="cd">٠</b><small>يوم</small></div><div><b id="ch">٠</b><small>ساعة</small></div><div><b id="cm">٠</b><small>دقيقة</small></div><div><b id="cs">٠</b><small>ثانية</small></div></div>
-  <p class="venue">قاعة القصر</p>
-  <p class="vline">المدينة المنورة · الساعة ٩:٣٠ مساءً</p>
-  <div class="btns">
+ <section class="c2 rv" aria-labelledby="h-c"><img src="a/card2.webp" width="1080" height="1810" alt="على ليلة العمر"><i class="shine2"></i>
+  <div class="ov"><h2 id="h-c" class="sr">على ليلة العمر</h2>
+   <div class="count" role="timer" aria-live="off"><div><b id="cd">٠</b><small>يوم</small></div><div><b id="ch">٠</b><small>ساعة</small></div><div><b id="cm">٠</b><small>دقيقة</small></div><div><b id="cs">٠</b><small>ثانية</small></div></div>
+   <p class="v1">قاعة القصر</p><p class="v2">المدينة المنورة · ٩:٣٠ مساءً</p></div>
+ </section>
+ <section class="s rv" style="margin-top:16px"><div class="btns">
    <a class="btn gold" href="https://maps.app.goo.gl/sLkTxxk8Gu2etd6h9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>افتح موقع القاعة</a>
    <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%B2%D9%81%D8%A7%D9%81%20%D8%AF.%20%D8%B2%D9%8A%D8%A7%D8%AF%20%D8%A7%D9%84%D9%86%D8%B9%D9%85%D8%A7%D9%86&dates=20270112T183000Z/20270112T233000Z&location=%D9%82%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D9%82%D8%B5%D8%B1%D8%8C%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9&details=https%3A%2F%2Fmaps.app.goo.gl%2FsLkTxxk8Gu2etd6h9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>أضف الموعد إلى التقويم</a>
-  </div>
- </div></section>
+  </div></section>
 
  <section class="s rv" id="rsvp" aria-labelledby="h-r"><div class="panel">
   <h2 id="h-r">تأكيد الحضور</h2>
