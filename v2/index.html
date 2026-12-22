@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://s0557979000n-cloud.github.io/zafaf/v2/">
-<meta property="og:title" content="دعوة لحفل زفاف الآنسة سيدرا على د/ زياد بن أسامة النعمان">
+<meta property="og:title" content="دعوة لحفل زفاف الآنسة سيدرا">
 <meta property="og:description" content="الثلاثاء ١٢ يناير ٢٠٢٧م · قاعة القصر، المدينة المنورة">
 <meta property="og:image" content="https://s0557979000n-cloud.github.io/zafaf/v2/a/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="الثلاثاء ١٢ يناير ٢٠٢٧م · قاعة القصر، المدينة المنورة">
 <meta name="theme-color" content="#b99a7f">
-<title>دعوة لحفل زفاف الآنسة سيدرا على د/ زياد بن أسامة النعمان</title>
+<title>دعوة لحفل زفاف الآنسة سيدرا</title>
 <meta name="claude:search" content="دعوة زفاف إلكترونية فاخرة: ظرف بختم شمع ينفتح، ثم كرت دانتيل بارز بطباعة ذهبية، وستارة قطيفة بخيوط لؤلؤ، وتفاصيل الموعد مع عدّ تنازلي، وموقع القاعة، ونموذج تأكيد الحضور أو الاعتذار عبر واتساب. A luxury wedding e-invitation with envelope opening and RSVP.">
 
 <style>
@@ -55,6 +55,7 @@ button,input,textarea{font:inherit}
 @keyframes nudge{50%{transform:translateY(5px)}}
 #stage.open .top,#stage.open #hint1{opacity:0;transform:translateY(-14px)}
 #stage.done #hint2{opacity:1;transform:none}
+#stage.done #hint2 .hp{animation:hpout .8s ease 5s forwards}@keyframes hpout{to{opacity:0;transform:translateY(8px)}}
 #hint2{bottom:max(2svh,env(safe-area-inset-bottom,0px) + 8px)}#hint2 .hp{color:#fff8ec;background:rgba(58,40,24,.72);border-color:rgba(232,207,152,.6);font-size:15px;text-shadow:none;font-weight:700}#hint2 svg{color:#5a3a2a}
 #music{position:absolute;z-index:3;left:16px;bottom:max(16px,env(safe-area-inset-bottom,0px) + 10px);width:54px;height:54px;border-radius:50%;border:0;padding:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s;
 background:radial-gradient(circle,#e7d2a6 0 6px,#2a1418 7px 10px,#151014 11px,#2a2024 12px,#151014 14px,#2a2024 15px,#151014 19px,#2a2024 20px,#151014 27px);box-shadow:0 8px 18px rgba(40,20,10,.45)}
@@ -72,7 +73,7 @@ background:radial-gradient(circle,#e7d2a6 0 6px,#2a1418 7px 10px,#151014 11px,#2
   <div class="ov bot" id="hint1"><span>المس الختم لفتح الدعوة</span></div>
   <div class="ov bot" id="hint2"><span class="hp">مرّر للأسفل لتفاصيل الحفل</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></div>
   <button id="music" aria-label="تشغيل الموسيقى أو إيقافها" aria-pressed="false"></button>
-  <p class="sr">يسعدنا دعوتكم لحضور حفل زفاف ابنتنا الآنسة سيدرا على الدكتور زياد بن أسامة النعمان، وذلك مساء يوم الثلاثاء ١٢ يناير ٢٠٢٧م الموافق ٤ شعبان ١٤٤٨هـ في قاعة القصر بالمدينة المنورة. الدعوة شخصية.</p>
+  <p class="sr">يسعدنا دعوتكم لحضور حفل زفاف ابنتنا الآنسة سيدرا، وذلك مساء يوم الثلاثاء ١٢ يناير ٢٠٢٧م الموافق ٤ شعبان ١٤٤٨هـ في قاعة القصر بالمدينة المنورة. الدعوة شخصية.</p>
 </section>
 
 <audio id="aud" loop preload="auto" src="a/music.mp3"></audio>
@@ -188,7 +189,7 @@ let W=1,H=1;
 const fitDist=(w,h)=>{const t=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));return Math.max(h/2/t,w/2/(t*cam.aspect))};
 let camZ0=5,camZ1=5;
 function resize(){W=stage.clientWidth;H=stage.clientHeight;renderer.setSize(W,H,false);comp.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();
- camZ0=fitDist(EW*1.18,EH*2.6);camZ1=fitDist(CW*1.1,CH*1.42)+.8}
+ camZ0=fitDist(EW*1.18,EH*2.6);camZ1=fitDist(CW*1.06,CH*1.07)+.9}
 addEventListener('resize',resize);resize();
 
 // interaction: tilt from pointer / device
@@ -230,7 +231,7 @@ function frame(){
   const fly=eio(ease(k,2.5,4.0));
   if(k>2.5&&!det){det=true;cardM.clippingPlanes=[];scene.attach(card);p0.copy(card.position);q0.copy(card.quaternion)}
   if(det){card.position.lerpVectors(p0,p1,fly);
-   qT.setFromEuler(eu.set(tilt.x*.9+Math.sin(T*.5)*.03,tilt.y*.9+Math.sin(T*.6)*.05,0));card.quaternion.slerpQuaternions(q0,qT,fly)}
+   qT.setFromEuler(eu.set(tilt.x*.35+Math.sin(T*.5)*.02,tilt.y*.35+Math.sin(T*.6)*.03,0));card.quaternion.slerpQuaternions(q0,qT,fly)}
   env.position.y=.05-fly*4.2;env.rotation.x=-.12-fly*.25;
   env.rotation.y=tilt.y*.4*(1-fly);
   camPos.set(0,0,THREE.MathUtils.lerp(camZ0,camZ1,fly));
