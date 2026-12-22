@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دعوة لحفل زفاف د/ زياد بن أسامة النعمان</title>
+<meta name="description" content="الثلاثاء ١٢ يناير ٢٠٢٧م · قاعة القصر، المدينة المنورة">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://s0557979000n-cloud.github.io/zafaf/m/">
+<meta property="og:title" content="دعوة لحفل زفاف د/ زياد بن أسامة النعمان">
+<meta property="og:description" content="الثلاثاء ١٢ يناير ٢٠٢٧م · قاعة القصر، المدينة المنورة">
+<meta property="og:image" content="https://s0557979000n-cloud.github.io/zafaf/m/a/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0d0d">
+<link rel="preload" href="a/card.webp" as="image">
+<style>
+@font-face{font-family:Amiri;src:url(../fonts/Amiri-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Amiri;src:url(../fonts/Amiri-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Aref Ruqaa";src:url(../fonts/ArefRuqaa-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Aref Ruqaa";src:url(../fonts/ArefRuqaa-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#0e0d0d;--ink:#ece2cc;--soft:#b9ab8e;--gold:linear-gradient(180deg,#fbe7ad 0%,#e0b45c 38%,#9b6a22 62%,#f3d184 100%);--line:rgba(214,172,96,.55)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 Amiri,serif;-webkit-tap-highlight-color:transparent}
+body.locked{overflow:hidden;height:100svh}
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+/* opening */
+#intro{position:relative;height:100svh;display:grid;place-items:center;overflow:hidden;perspective:1600px;background:radial-gradient(ellipse at 50% 35%,#24201b,#0e0d0d 70%)}
+.cardwrap{position:relative;height:min(96svh,calc(96vw * 1920 / 1080));aspect-ratio:1080/1920;transform:scale(.9);opacity:.0;transition:transform 2.2s cubic-bezier(.2,.8,.2,1) .7s,opacity 1.2s ease .6s;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(214,172,96,.3)}
+.cardwrap img{display:block;width:100%;height:100%}
+.open .cardwrap{transform:none;opacity:1}
+.shine{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(a/foil.webp) center/100% 100%;mask:url(a/foil.webp) center/100% 100%;-webkit-mask-mode:luminance;mask-mode:luminance;background:linear-gradient(105deg,transparent 35%,rgba(255,246,214,.95) 48%,rgba(255,255,255,1) 50%,rgba(255,246,214,.95) 52%,transparent 65%) no-repeat;background-size:300% 100%;background-position:120% 0;mix-blend-mode:screen;opacity:0}
+.open .shine{opacity:1;animation:shine 5.5s ease-in-out 2.4s infinite}
+@keyframes shine{0%{background-position:120% 0}55%,100%{background-position:-20% 0}}
+.door{position:absolute;top:0;bottom:0;width:50.5%;background:center/cover no-repeat;transition:transform 2.4s cubic-bezier(.7,0,.2,1),filter 2.4s;z-index:3;box-shadow:inset 0 0 80px rgba(0,0,0,.6)}
+.door.l{left:0;background-image:url(a/door_l.webp);transform-origin:0 50%}
+.door.r{right:0;background-image:url(a/door_r.webp);transform-origin:100% 50%}
+.open .door.l{transform:rotateY(-108deg);filter:brightness(.4)}
+.open .door.r{transform:rotateY(108deg);filter:brightness(.4)}
+.seal{position:absolute;z-index:4;width:min(46vw,210px);aspect-ratio:1;border:0;padding:0;background:url(a/seal.webp) center/contain no-repeat;cursor:pointer;filter:drop-shadow(0 10px 24px rgba(0,0,0,.7)) drop-shadow(0 0 18px rgba(232,190,110,.35));animation:pulse 2.6s ease-in-out infinite;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .9s}
+.seal:focus-visible{outline:2px solid #f3d184;outline-offset:8px;border-radius:50%}
+@keyframes pulse{50%{transform:scale(1.05);filter:drop-shadow(0 10px 24px rgba(0,0,0,.7)) drop-shadow(0 0 34px rgba(232,190,110,.7))}}
+.open .seal{animation:none;transform:scale(1.6) rotate(25deg);opacity:0;pointer-events:none}
+.tap{position:absolute;z-index:4;bottom:max(6svh,env(safe-area-inset-bottom) + 20px);font-size:17px;color:#e9d7ad;letter-spacing:.3px;padding:8px 20px;border:1px solid var(--line);border-radius:999px;background:rgba(14,13,13,.6);transition:opacity .6s}
+.open .tap{opacity:0}
+.down{position:absolute;bottom:max(1.5svh,env(safe-area-inset-bottom));z-index:2;color:#d9b469;opacity:0;transition:opacity 1s 3s;animation:bob 2s ease-in-out infinite}
+.open .down{opacity:.8}
+@keyframes bob{50%{transform:translateY(6px)}}
+/* sections */
+section.s{width:min(100% - 28px,560px);margin:64px auto 0;text-align:center;position:relative}
+.panel{border:1px solid var(--line);border-radius:22px;padding:30px 18px 26px;background:linear-gradient(180deg,rgba(40,34,26,.65),rgba(18,16,14,.7));box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,230,170,.08)}
+.panel::before{content:"";position:absolute;inset:7px;border:1px solid rgba(214,172,96,.22);border-radius:16px;pointer-events:none}
+h2{margin:0;font:400 clamp(34px,9vw,46px)/1.25 "Aref Ruqaa",serif;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.sub{margin:4px 0 0;color:var(--soft);font-size:16px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.count{display:flex;gap:8px;justify-content:center;margin:20px 0 6px;direction:rtl}
+.count div{flex:1;max-width:96px;padding:12px 0 6px;border:1px solid var(--line);border-radius:40px 40px 10px 10px;background:rgba(10,9,8,.55)}
+.count b{display:block;font:700 clamp(26px,8vw,36px)/1.1 Amiri,serif;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.count small{font-size:13px;color:var(--soft)}
+.venue{margin:16px 0 0;font:700 clamp(30px,8vw,40px)/1.2 "Aref Ruqaa",serif;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vline{margin:2px 0 0;color:var(--ink);font-size:17px}
+.btns{display:grid;gap:10px;margin-top:20px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:999px;font:700 17px/1.2 Amiri,serif;text-decoration:none;border:1px solid var(--line);color:#f3e6c6;background:rgba(10,9,8,.5);cursor:pointer}
+.btn.gold{color:#1d1408;border:0;background:linear-gradient(180deg,#f6dc98,#c99744 55%,#e9c57a);box-shadow:0 8px 20px rgba(200,150,70,.25)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.opt input:focus-visible+span{outline:2px solid #f3d184;outline-offset:3px}
+/* rsvp */
+form{text-align:right;margin-top:14px}
+label.f{display:block;margin:14px 0 6px;font-size:16px;color:#e8dcc0}
+input[type=text],textarea{width:100%;font:400 18px/1.5 Amiri,serif;color:var(--ink);background:rgba(8,7,6,.6);border:1px solid rgba(214,172,96,.4);border-radius:12px;padding:12px 14px}
+textarea{min-height:90px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#8a7d66}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0}
+.opt span{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border:1px solid rgba(214,172,96,.4);border-radius:14px;background:rgba(8,7,6,.5);font-size:16px;cursor:pointer;transition:.25s}
+.opt input:checked+span{border-color:#e7c376;background:rgba(214,172,96,.16);box-shadow:0 0 0 1px #e7c376 inset}
+.opt svg{width:26px;height:26px;color:#e0b45c}
+.err{min-height:1.3em;margin:10px 0 0;color:#f0a28a;font-size:15px;text-align:center}
+.note{margin:10px 0 0;font-size:14px;color:var(--soft);text-align:center}
+/* notices */
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.notes div{display:grid;justify-items:center;gap:8px;font-size:15px;color:#e8dcc0}
+.notes svg{width:60px;height:60px}
+footer{text-align:center;padding:70px 20px calc(60px + env(safe-area-inset-bottom));position:relative;z-index:1}
+footer p{margin:0;font:400 clamp(26px,7vw,34px)/1.6 "Aref Ruqaa",serif;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer small{display:block;margin-top:10px;color:var(--soft)}
+#music{position:fixed;z-index:10;left:14px;bottom:max(14px,env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle,#2a2218 30%,#0e0d0d);color:#f3d184;display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
+body.ready #music{opacity:1;pointer-events:auto}
+#music svg{width:22px;height:22px}
+#music.on{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body class="locked">
+<canvas id="dust" aria-hidden="true"></canvas>
+<main>
+ <section id="intro" aria-label="الدعوة">
+  <p class="sr">يتشرف الدكتور زياد بن أسامة النعمان بدعوتكم لحضور حفل زفافه، وذلك بمشيئة الله تعالى يوم الثلاثاء ١٢ يناير ٢٠٢٧م الموافق ٤ شعبان ١٤٤٨هـ، الساعة التاسعة والنصف مساءً، في قاعة القصر بالمدينة المنورة. يُمنع اصطحاب الأطفال، يُمنع التصوير، الدعوة شخصية.</p>
+  <div class="cardwrap"><img src="a/card.webp" width="1080" height="1920" alt=""><i class="shine"></i></div>
+  <i class="door l" aria-hidden="true"></i><i class="door r" aria-hidden="true"></i>
+  <button class="seal" id="seal" aria-label="افتح الدعوة"></button>
+  <span class="tap" aria-hidden="true">اضغط على الختم لفتح الدعوة</span>
+  <svg class="down" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </section>
+
+ <section class="s rv" aria-labelledby="h-c"><div class="panel">
+  <h2 id="h-c">على ليلة العمر</h2>
+  <p class="sub">الثلاثاء ١٢ يناير ٢٠٢٧م · ٤ شعبان ١٤٤٨هـ</p>
+  <div class="count" role="timer" aria-live="off"><div><b id="cd">٠</b><small>يوم</small></div><div><b id="ch">٠</b><small>ساعة</small></div><div><b id="cm">٠</b><small>دقيقة</small></div><div><b id="cs">٠</b><small>ثانية</small></div></div>
+  <p class="venue">قاعة القصر</p>
+  <p class="vline">المدينة المنورة · الساعة ٩:٣٠ مساءً</p>
+  <div class="btns">
+   <a class="btn gold" href="https://maps.app.goo.gl/sLkTxxk8Gu2etd6h9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>افتح موقع القاعة</a>
+   <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%B2%D9%81%D8%A7%D9%81%20%D8%AF.%20%D8%B2%D9%8A%D8%A7%D8%AF%20%D8%A7%D9%84%D9%86%D8%B9%D9%85%D8%A7%D9%86&dates=20270112T183000Z/20270112T233000Z&location=%D9%82%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D9%82%D8%B5%D8%B1%D8%8C%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9&details=https%3A%2F%2Fmaps.app.goo.gl%2FsLkTxxk8Gu2etd6h9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>أضف الموعد إلى التقويم</a>
+  </div>
+ </div></section>
+
+ <section class="s rv" id="rsvp" aria-labelledby="h-r"><div class="panel">
+  <h2 id="h-r">تأكيد الحضور</h2>
+  <p class="sub">يصلنا ردّكم مباشرة على الواتساب</p>
+  <form id="f" novalidate>
+   <label class="f" for="nm">الاسم الكريم</label>
+   <input type="text" id="nm" autocomplete="name" placeholder="اكتب اسمك">
+   <fieldset style="border:0;padding:0;margin:0"><legend class="f" style="margin:14px 0 6px;font-size:16px;color:#e8dcc0">ردّكم على الدعوة</legend>
+    <div class="opts">
+     <label class="opt"><input type="radio" name="r" value="yes"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16.5 9"/></svg>سأحضر بإذن الله</span></label>
+     <label class="opt"><input type="radio" name="r" value="no"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>أعتذر عن الحضور</span></label>
+    </div></fieldset>
+   <label class="f" for="msg">رسالة للعريس (اختياري)</label>
+   <textarea id="msg" placeholder="تهنئة أو دعاء"></textarea>
+   <p class="err" id="err" role="alert"></p>
+   <a class="btn gold" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>إرسال الرد عبر واتساب</a>
+   <p class="note">يفتح واتساب والرسالة جاهزة، اضغط إرسال.</p>
+  </form>
+ </div></section>
+
+ <section class="s rv" aria-labelledby="h-n"><div class="panel">
+  <h2 id="h-n">تنبيهات</h2>
+  <div class="notes">
+   <div><svg viewBox="0 0 64 64" fill="none" stroke="#e0b45c" stroke-width="2.4"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="20" r="5" fill="#ece2cc" stroke="none"/><path d="M26 28h12l3 15H23z" fill="#ece2cc" stroke="none"/><path d="M28 43v9M36 43v9M26 30l-6 8M38 30l6 8" stroke="#ece2cc" stroke-width="3"/><path d="M12 12l40 40"/></svg>يُمنع اصطحاب الأطفال</div>
+   <div><svg viewBox="0 0 64 64" fill="none" stroke="#e0b45c" stroke-width="2.4"><circle cx="32" cy="32" r="28"/><rect x="16" y="23" width="32" height="22" rx="3" fill="#ece2cc" stroke="none"/><rect x="26" y="18" width="12" height="6" fill="#ece2cc" stroke="none"/><circle cx="32" cy="34" r="6.5" fill="#0e0d0d" stroke="none"/><circle cx="32" cy="34" r="3.5" fill="#ece2cc" stroke="none"/><path d="M12 12l40 40"/></svg>يُمنع التصوير</div>
+   <div><svg viewBox="0 0 64 64" fill="none" stroke="#e0b45c" stroke-width="2.4"><circle cx="32" cy="32" r="28"/><rect x="15" y="20" width="34" height="24" rx="2" stroke="#ece2cc" stroke-width="2.6"/><path d="M16 21l16 12 16-12" stroke="#ece2cc" stroke-width="2.6"/><circle cx="44" cy="42" r="8" fill="#0e0d0d" stroke="none"/><circle cx="44" cy="39.5" r="3" fill="#ece2cc" stroke="none"/><path d="M38.5 47a5.5 4 0 0111 0z" fill="#ece2cc" stroke="none"/></svg>الدعوة شخصية</div>
+  </div>
+ </div></section>
+</main>
+<footer class="rv"><p>بارك الله لهما وبارك عليهما<br>وجمع بينهما في خير</p><small>بانتظار تشريفكم</small></footer>
+<button id="music" aria-label="تشغيل الموسيقى أو إيقافها"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="18" r="2.8"/><circle cx="17.5" cy="16" r="2.8"/></svg></button>
+<audio id="au" src="a/music.mp3" preload="none" loop></audio>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* gold dust */
+const cv=$('#dust'),cx=cv.getContext('2d');let P=[],burst=[];
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
+for(let i=0;i<70;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.6+Math.random()*1.8,v:.15+Math.random()*.4,p:Math.random()*6.3});
+const draw=t=>{cx.clearRect(0,0,innerWidth,innerHeight);
+ for(const p of P){p.y-=p.v;p.x+=Math.sin(t/1600+p.p)*.25;if(p.y<-5){p.y=innerHeight+5;p.x=Math.random()*innerWidth}
+  const a=.35+.35*Math.sin(t/700+p.p);cx.fillStyle=`rgba(240,204,130,${a})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()}
+ for(let i=burst.length-1;i>=0;i--){const b=burst[i];b.x+=b.vx;b.y+=b.vy;b.vy+=.05;b.l-=.012;if(b.l<=0){burst.splice(i,1);continue}
+  cx.fillStyle=`rgba(255,222,150,${b.l})`;cx.beginPath();cx.arc(b.x,b.y,b.r,0,6.3);cx.fill()}
+ if(!reduce)requestAnimationFrame(draw)};requestAnimationFrame(draw);
+/* opening */
+const au=$('#au'),mb=$('#music');
+const play=()=>{au.play().then(()=>mb.classList.add('on')).catch(()=>{})};
+mb.onclick=()=>{if(au.paused)play();else{au.pause();mb.classList.remove('on')}};
+const open=()=>{const r=$('#seal').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<90;i++){const a=Math.random()*6.3,s=1+Math.random()*5;burst.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1.5,r:1+Math.random()*2.4,l:1})}
+ $('#intro').classList.add('open');play();navigator.vibrate?.(30);
+ setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('ready')},2200)};
+$('#seal').addEventListener('click',open,{once:true});
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* countdown */
+const T=new Date('2027-01-12T21:30:00+03:00').getTime();
+const tick=()=>{let s=Math.max(0,Math.floor((T-Date.now())/1000));
+ $('#cd').textContent=ar(Math.floor(s/86400));$('#ch').textContent=ar(String(Math.floor(s%86400/3600)).padStart(2,'0'));
+ $('#cm').textContent=ar(String(Math.floor(s%3600/60)).padStart(2,'0'));$('#cs').textContent=ar(String(s%60).padStart(2,'0'))};tick();setInterval(tick,1000);
+/* RSVP → WhatsApp */
+const PH='966550098833',send=$('#send');
+const build=()=>{const n=$('#nm').value.trim(),r=document.querySelector('input[name=r]:checked'),m=$('#msg').value.trim();
+ let t='السلام عليكم ورحمة الله\nالاسم: '+n+'\nالرد: '+(r&&r.value==='yes'?'سأحضر بإذن الله':'أعتذر عن الحضور، ألف مبروك وبالرفاه والبنين');
+ if(m)t+='\nرسالة: '+m;t+='\n— زفاف د. زياد، الثلاثاء 12/01/2027';send.href='https://wa.me/'+PH+'?text='+encodeURIComponent(t)};
+['input','change'].forEach(ev=>$('#f').addEventListener(ev,build));build();
+send.addEventListener('click',e=>{const n=$('#nm').value.trim(),r=document.querySelector('input[name=r]:checked');
+ if(!n){e.preventDefault();$('#err').textContent='اكتب اسمك الكريم أولاً.';$('#nm').focus();return}
+ if(!r){e.preventDefault();$('#err').textContent='اختر: سأحضر أو أعتذر.';return}$('#err').textContent='';build()});
+})();
+</script>
+</body>
+</html>
