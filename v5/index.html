@@ -188,7 +188,7 @@ let W=1,H=1;
 const fitDist=(w,h)=>{const t=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));return Math.max(h/2/t,w/2/(t*cam.aspect))};
 let camZ0=5,camZ1=5;
 function resize(){W=stage.clientWidth;H=stage.clientHeight;renderer.setSize(W,H,false);comp.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();
- camZ0=fitDist(EW*1.18,EH*2.6);camZ1=fitDist(CW*1.1,CH*1.42)+.8}
+ camZ0=fitDist(EW*1.18,EH*2.6);camZ1=fitDist(CW*1.05,CH*1.2)+.9}
 addEventListener('resize',resize);resize();
 
 // interaction: tilt from pointer / device
