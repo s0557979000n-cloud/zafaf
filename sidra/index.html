@@ -14,7 +14,7 @@
 <meta property="og:locale" content="ar_SA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#b79c80">
-<meta name="claude:search" content="دعوة زفاف إلكترونية من العروس داخل قصر: إكليل ورد يتساقط عند لمسه وباب ينفتح بفيديو على بحيرة بجعتين وشرفة، ثم الموعد وتأكيد الحضور عبر واتساب وعدّ تنازلي وموقع القاعة. A palace-themed wedding e-invitation from the bride, with an opening video, countdown and RSVP.">
+<meta name="claude:search" content="دعوة زفاف إلكترونية من العروس داخل قصر: وردة على باب مذهّب تسقط عند لمسها فينفتح بفيديو على بحيرة بجعتين وشرفة، ثم الموعد وتأكيد الحضور عبر واتساب وعدّ تنازلي وموقع القاعة. A palace-themed wedding e-invitation from the bride, with an opening video, countdown and RSVP.">
 <style>
 @font-face{font-family:Amiri;font-weight:400;font-display:swap;src:url(f/amiri-400.woff2) format('woff2')}@font-face{font-family:Amiri;font-weight:700;font-display:swap;src:url(f/amiri-700.woff2) format('woff2')}@font-face{font-family:'Aref Ruqaa';font-weight:400;font-display:swap;src:url(f/aref-ruqaa-400.woff2) format('woff2')}@font-face{font-family:'Aref Ruqaa';font-weight:700;font-display:swap;src:url(f/aref-ruqaa-700.woff2) format('woff2')}
 :root{color-scheme:light;--ink:#40202c;--soft:#6a4a40;--gold:#b8955c;--deep:linear-gradient(180deg,#8a6224,#53330a);
@@ -43,10 +43,9 @@ button,input,textarea{font:inherit}:focus-visible{outline:2px solid #7a5520;outl
 .top{position:absolute;z-index:2;left:0;right:0;top:0;padding:calc(var(--u)*9) 0 calc(var(--u)*12);text-align:center;background:linear-gradient(rgba(52,30,16,.72),rgba(52,30,16,.45) 55%,transparent);transition:opacity .8s,transform 1s}
 .top h1{font-size:calc(var(--u)*17);line-height:1.15;background:linear-gradient(180deg,#fff3cf,#e6bf74);-webkit-background-clip:text;background-clip:text;color:transparent}
 .top p{margin:4px 0 0;color:#fff6e6;font-size:calc(var(--u)*4.8)}
-#wreath{position:absolute;z-index:3;left:50%;top:53%;width:calc(var(--u)*56);aspect-ratio:1;translate:-50% -50%;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;animation:sway 6s ease-in-out infinite}
-#wreath i{position:absolute;aspect-ratio:1;translate:-50% -50%;background:url(a/roses.webp) 0 0/700% 300%;will-change:transform}
-@keyframes sway{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
-#stage.open #wreath{animation:none;pointer-events:none}
+#rose{position:absolute;z-index:3;left:50%;top:56%;width:calc(var(--u)*32);translate:-50% -50%;padding:0;border:0;background:none;cursor:pointer}
+#rose img{display:block;width:100%;height:auto}
+#stage.open #rose{pointer-events:none}
 .hint{position:absolute;z-index:3;left:0;right:0;bottom:5cqh;text-align:center;pointer-events:none;transition:opacity .8s}
 .hint span{display:inline-block;padding:7px 20px;border-radius:99px;font-size:17px;color:#fff6e6;background:rgba(58,34,18,.78);border:1px solid rgba(232,207,152,.65)}
 #more{opacity:0}#stage.done #more{opacity:1;transition-delay:2.4s}
@@ -67,7 +66,7 @@ button,input,textarea{font:inherit}:focus-visible{outline:2px solid #7a5520;outl
 <section class="scene" id="stage" aria-label="الدعوة" style="background-image:url(a/sky.jpg)">
   <video id="enter" src="a/enter.mp4" poster="a/door.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
   <div class="top"><h1>دعوة زفاف</h1><p>بكل الحب، أتشرّف بدعوتكم</p></div>
-  <button id="wreath" aria-label="المس الورد لينفتح الباب"></button>
+  <button id="rose" aria-label="المس الوردة"><img src="a/rose.webp" alt="" width="657" height="732"></button>
   <div class="poem rv">
     <p class="bsm ruq ink">بسم الله الرحمن الرحيم</p>
     <p class="aya">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا<br>لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
@@ -75,7 +74,7 @@ button,input,textarea{font:inherit}:focus-visible{outline:2px solid #7a5520;outl
     <img class="words" src="a/words.webp" width="1050" height="628" alt="إلى كل من نال في قلبي مكان عزيز، بكل ود وحب أدعوكم لحضور حفل زفافي">
     <h2 class="ink">سيدرا</h2>
   </div>
-  <div class="hint" id="tap"><span>المس الورد لينفتح الباب</span></div>
+  <div class="hint" id="tap"><span>المس الوردة</span></div>
   <div class="hint" id="more"><span>مرّر للأسفل لتفاصيل الحفل</span></div>
 </section>
 <button id="music" aria-label="تشغيل الموسيقى أو إيقافها" aria-pressed="false"></button>
@@ -201,30 +200,24 @@ const setOn=on=>{mb.classList.toggle('on',on);mb.setAttribute('aria-pressed',on)
 const play=()=>{aud.volume=.6;const p=aud.play();if(p)p.then(()=>setOn(true)).catch(()=>setOn(false))};
 mb.addEventListener('click',()=>{if(aud.paused)play();else{aud.pause();setOn(false)}});
 
-/* إكليل الورد: يتساقط عند اللمس */
-const wr=$('#wreath');
-{let q=7;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
- const add=(k,R,a,z)=>{const e=document.createElement('i');e.style.cssText=`left:${50+R*Math.cos(a)}%;top:${50+R*Math.sin(a)}%;width:${z}%;background-position:${k%7*100/6}% ${(k/7|0)*50}%;transform:rotate(${rnd()*360|0}deg)`;wr.append(e)};
- for(let i=0;i<14;i++)add(18+i%3,35+rnd()*5,i*6.283/14+.2,34+rnd()*6);
- for(let i=0;i<9;i++)add((i*5+4)%18,i%2?47:27,i*6.283/9+.5,21+rnd()*4);
- for(let i=0;i<11;i++)add((i*7+2)%18,37+(i%2?2.5:-2),i*6.283/11,37+rnd()*8);}
-const drop=ev=>{
-  const b=wr.getBoundingClientRect(),H=st.getBoundingClientRect().height,tx=ev.clientX||b.left+b.width/2,ty=ev.clientY||b.top+b.height/2;
-  const g=H*2.3,fall=(e,x,y,rot,wait,spin)=>{const T=1.75,fr=[];for(let n=0;n<=16;n++){const t=n/16*T;fr.push({transform:`translate(${x*t}px,${y*t+g*t*t/2}px) rotate(${rot+spin*t}deg)`,opacity:n>14?0:1})}return e.animate(fr,{duration:T*1000,delay:wait,fill:'both'})};
-  [...wr.children].forEach(e=>{const c=e.getBoundingClientRect(),dx=c.left+c.width/2-tx,dy=c.top+c.height/2-ty,d=Math.hypot(dx,dy);
-    fall(e,dx*1.1+(Math.random()-.5)*90,-H*(.12+Math.random()*.22),+e.style.transform.match(/\d+/)[0],d*2.4+Math.random()*90,(Math.random()-.5)*420)});
-  for(let i=0;i<26;i++){const p=document.createElement('b'),s=8+Math.random()*11;p.style.cssText=`position:absolute;left:${15+Math.random()*70}%;top:${15+Math.random()*70}%;width:${s}px;height:${s}px;border-radius:80% 10% 70% 30%;background:linear-gradient(135deg,#fbe3dc,#dd938f)`;wr.append(p);fall(p,(Math.random()-.5)*260,-H*(.1+Math.random()*.35),0,Math.random()*350,(Math.random()-.5)*900)}
-  setTimeout(()=>wr.remove(),2800)};
+/* الوردة: تسقط عند اللمس مع بتلات قليلة */
+const rose=$('#rose');
+const drop=()=>{
+  const H=st.clientHeight,g=H*2.2;
+  const fall=(e,x,y,wait,spin)=>{const T=1.7,fr=[];for(let n=0;n<=16;n++){const t=n/16*T;fr.push({transform:`translate(${x*t}px,${y*t+g*t*t/2}px) rotate(${spin*t}deg)`,opacity:n>14?0:1})}e.animate(fr,{duration:T*1000,delay:wait,fill:'both'})};
+  for(let i=0;i<18;i++){const p=document.createElement('b'),s=9+Math.random()*10;p.style.cssText=`position:absolute;z-index:-1;left:${25+Math.random()*45}%;top:${25+Math.random()*45}%;width:${s}px;height:${s}px;border-radius:80% 10% 70% 30%;background:linear-gradient(135deg,#fbe3dc,#dd938f)`;rose.append(p);fall(p,(Math.random()-.5)*240,-H*(.1+Math.random()*.3),Math.random()*250,(Math.random()-.5)*800)}
+  fall(rose.firstElementChild,18,-H*.08,0,38);
+  setTimeout(()=>rose.remove(),2600)};
 
 /* فتح الباب: الفيديو ثم نص الدعوة على السماء */
 const st=$('#stage'),v=$('#enter');let opened=false,done=false;
 const finish=()=>{if(done)return;done=true;st.classList.add('done');$('.poem').classList.add('in');st.style.cursor='auto'};
 const noVideo=()=>{v.style.display='none';finish()};
-const open=e=>{
+const open=()=>{
   if(opened){if(!done&&v.duration)v.currentTime=Math.max(v.currentTime,8.7);return}
   opened=true;st.classList.add('open');mb.classList.add('show');play();
-  if(still){wr.remove();noVideo();return}
-  drop(e);
+  if(still){rose.remove();noVideo();return}
+  drop();
   const p=v.play();if(p)p.catch(noVideo);
   setTimeout(()=>{if(!done&&v.currentTime<.1)noVideo()},7000);
 };
